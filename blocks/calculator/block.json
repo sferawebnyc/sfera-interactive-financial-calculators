@@ -1,0 +1,91 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sfcalc/calculator",
+	"version": "1.0.0",
+	"title": "Financial Calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "A loan, mortgage, or savings calculator with live results.",
+	"keywords": [
+		"loan",
+		"mortgage",
+		"savings",
+		"interest",
+		"payment"
+	],
+	"textdomain": "simple-financial-calculators",
+	"attributes": {
+		"type": {
+			"type": "string",
+			"enum": [
+				"loan",
+				"mortgage",
+				"savings"
+			],
+			"default": "loan"
+		},
+		"headline": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"rateLabel": {
+			"type": "string",
+			"default": "rate"
+		},
+		"compounding": {
+			"type": "string",
+			"enum": [
+				"monthly",
+				"daily",
+				"simple"
+			],
+			"default": "monthly"
+		},
+		"currency": {
+			"type": "string",
+			"default": "USD"
+		},
+		"headingLevel": {
+			"type": "number",
+			"enum": [
+				2,
+				3,
+				4
+			],
+			"default": 2
+		},
+		"scheme": {
+			"type": "string",
+			"default": ""
+		},
+		"colors": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "sfcalc",
+	"render": "file:./render.php",
+	"example": {
+		"attributes": {
+			"type": "savings",
+			"scheme": "ocean"
+		}
+	}
+}

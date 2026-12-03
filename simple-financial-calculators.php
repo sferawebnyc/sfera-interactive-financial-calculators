@@ -1,0 +1,91 @@
+<?php
+/**
+ * Plugin Name:       Simple Financial Calculators
+ * Plugin URI:        https://github.com/YOUR-USERNAME/simple-financial-calculators
+ * Description:       Accessible loan, mortgage, and savings calculators as a block and a shortcode. No dependencies, no build step.
+ * Version:           1.0.0
+ * Requires at least: 6.3
+ * Requires PHP:      7.4
+ * Author:            Your Name
+ * Author URI:        https://example.com
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       simple-financial-calculators
+ *
+ * @package SimpleFinancialCalculators
+ */
+
+declare(strict_types=1);
+
+if (! defined('ABSPATH')) {
+	exit;
+}
+
+define('SFCALC_VERSION', '1.0.0');
+define('SFCALC_FILE', __FILE__);
+define('SFCALC_DIR', plugin_dir_path(__FILE__));
+define('SFCALC_URL', plugin_dir_url(__FILE__));
+
+require_once SFCALC_DIR . 'includes/calculators.php';
+require_once SFCALC_DIR . 'includes/colors.php';
+require_once SFCALC_DIR . 'includes/render.php';
+require_once SFCALC_DIR . 'includes/shortcode.php';
+require_once SFCALC_DIR . 'includes/block.php';
+
+if (is_admin()) {
+	require_once SFCALC_DIR . 'includes/settings.php';
+}
+
+/**
+ * Registers the shared front-end assets. They are enqueued only when a
+ * calculator renders, so pages without one load nothing extra.
+ */
+function sfcalc_register_assets(): void {
+	wp_register_style(
+		'sfcalc',
+		SFCALC_URL . 'assets/calculator.css',
+		[],
+		SFCALC_VERSION
+	);
+
+	wp_register_script(
+		'sfcalc',
+		SFCALC_URL . 'assets/calculator.js',
+		[],
+		SFCALC_VERSION,
+		['in_footer' => true, 'strategy' => 'defer']
+	);
+
+	wp_localize_script('sfcalc', 'sfcalcI18n', sfcalc_script_strings());
+}
+add_action('init', 'sfcalc_register_assets', 5);
+
+/**
+ * Translatable strings used by the front-end script.
+ *
+ * @return array<string, string>
+ */
+function sfcalc_script_strings(): array {
+	return [
+		'monthlyPayment'   => __('Estimated monthly payment', 'simple-financial-calculators'),
+		'monthlyPaymentPI' => __('Estimated monthly payment (P&I)', 'simple-financial-calculators'),
+		'loanAmount'       => __('Loan amount', 'simple-financial-calculators'),
+		'totalInterest'    => __('Total interest', 'simple-financial-calculators'),
+		'totalPaid'        => __('Total amount paid', 'simple-financial-calculators'),
+		'maturityValue'    => __('Estimated value at maturity', 'simple-financial-calculators'),
+		'interestEarned'   => __('Interest earned', 'simple-financial-calculators'),
+		'initialDeposit'   => __('Initial deposit', 'simple-financial-calculators'),
+		'start'            => __('Start', 'simple-financial-calculators'),
+		/* translators: %d: number of years. */
+		'yearsShort'       => __('%d yr', 'simple-financial-calculators'),
+		/* translators: %d: number of months. */
+		'monthsShort'      => __('%d mo', 'simple-financial-calculators'),
+		/* translators: 1: starting balance, 2: ending balance, 3: number of months, 4: annual rate, 5: compounding description. */
+		'chartSummary'     => __('Balance grows from %1$s to %2$s over %3$s months at %4$s%% (%5$s).', 'simple-financial-calculators'),
+		/* translators: 1: starting balance, 2: ending balance, 3: number of months. */
+		'chartLabel'       => __('Savings growth chart from %1$s to %2$s over %3$s months.', 'simple-financial-calculators'),
+		'simpleInterest'   => __('simple interest', 'simple-financial-calculators'),
+		'monthlyCompound'  => __('compounded monthly', 'simple-financial-calculators'),
+		'dailyCompound'    => __('compounded daily', 'simple-financial-calculators'),
+	];
+}

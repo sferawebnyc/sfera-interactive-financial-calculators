@@ -1,0 +1,255 @@
+/**
+ * Simple Financial Calculators
+ *
+ * Colors are set in Settings → Financial Calculators, per block, or with
+ * shortcode attributes. You can also override the custom properties:
+ *   .sfcalc { --sfcalc-accent: #0b5cad; }
+ */
+.sfcalc {
+	/* Customizable colors (see includes/colors.php). */
+	--sfcalc-bg: #f6f4ef;
+	--sfcalc-text: #181d27;
+	--sfcalc-surface: #ffffff;
+	--sfcalc-surface-text: #181d27;
+	--sfcalc-accent: #1e4d36;
+	--sfcalc-highlight: #d97706;
+	--sfcalc-secondary: #b45309;
+
+	/* Derived from the current text color, so they suit light and dark schemes. */
+	--sfcalc-muted: color-mix(in srgb, currentColor 72%, transparent);
+	--sfcalc-border: color-mix(in srgb, currentColor 18%, transparent);
+
+	--sfcalc-radius: 0.875rem;
+	--sfcalc-gap: 1rem;
+	--sfcalc-padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+	--sfcalc-heading-font: inherit;
+
+	background: var(--sfcalc-bg);
+	border-radius: var(--sfcalc-radius);
+	box-sizing: border-box;
+	color: var(--sfcalc-text);
+	padding: var(--sfcalc-padding);
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sfcalc *,
+.sfcalc *::before,
+.sfcalc *::after {
+	box-sizing: inherit;
+}
+
+.sfcalc__header {
+	margin-block-end: 1.5rem;
+}
+
+.sfcalc__title {
+	color: inherit;
+	font-family: var(--sfcalc-heading-font);
+	font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+	line-height: 1.2;
+	margin: 0 0 0.5rem;
+}
+
+.sfcalc__description {
+	color: var(--sfcalc-muted);
+	margin: 0;
+	max-width: 60ch;
+}
+
+.sfcalc__form {
+	display: grid;
+	gap: var(--sfcalc-gap);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	margin: 0;
+}
+
+.sfcalc__field {
+	display: grid;
+	font-weight: 700;
+	gap: 0.35rem;
+}
+
+.sfcalc__field input {
+	background: var(--sfcalc-surface);
+	border: 1px solid var(--sfcalc-border);
+	border-radius: 0.5rem;
+	color: var(--sfcalc-surface-text);
+	font: inherit;
+	font-weight: 500;
+	min-height: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	width: 100%;
+}
+
+.sfcalc__field input:focus-visible {
+	border-color: var(--sfcalc-accent);
+	box-shadow: 0 0 0 1px var(--sfcalc-accent);
+	outline: 3px solid var(--sfcalc-highlight);
+	outline-offset: 2px;
+}
+
+.sfcalc__results {
+	border-top: 1px solid var(--sfcalc-border);
+	display: grid;
+	gap: var(--sfcalc-gap);
+	grid-column: 1 / -1;
+	padding-block-start: var(--sfcalc-gap);
+}
+
+.sfcalc__placeholder {
+	color: var(--sfcalc-muted);
+	margin: 0;
+}
+
+.sfcalc__primary {
+	background: var(--sfcalc-surface);
+	border-radius: 0.75rem;
+	box-shadow: inset 0 0 0 2px var(--sfcalc-highlight);
+	color: var(--sfcalc-surface-text);
+	display: grid;
+	gap: 0.35rem;
+	padding: 1rem 1.25rem;
+}
+
+.sfcalc__primary-label {
+	color: var(--sfcalc-muted);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	margin: 0;
+}
+
+.sfcalc__primary-value {
+	color: var(--sfcalc-accent);
+	font-family: var(--sfcalc-heading-font);
+	font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	margin: 0;
+}
+
+.sfcalc__breakdown {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+}
+
+.sfcalc__breakdown div {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+}
+
+.sfcalc__breakdown dt {
+	font-weight: 600;
+	margin: 0;
+}
+
+.sfcalc__breakdown dd {
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	margin: 0;
+	text-align: right;
+}
+
+.sfcalc__chart-title {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	margin: 0 0 0.5rem;
+}
+
+.sfcalc__chart-figure {
+	margin: 0;
+}
+
+.sfcalc__chart-svg {
+	display: block;
+	height: auto;
+	max-width: 100%;
+	overflow: visible;
+	width: 100%;
+}
+
+.sfcalc__chart-caption,
+.sfcalc__disclaimer {
+	color: var(--sfcalc-muted);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	margin: 0.4rem 0 0;
+}
+
+.sfcalc__disclaimer {
+	margin: 0;
+}
+
+.sfcalc__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
+	list-style: none;
+	margin: 0.75rem 0 0;
+	padding: 0;
+}
+
+.sfcalc__legend li {
+	align-items: center;
+	display: flex;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	gap: 0.35rem;
+}
+
+.sfcalc__swatch {
+	border-radius: 999px;
+	height: 0.5rem;
+	width: 0.5rem;
+}
+
+.sfcalc__swatch--balance {
+	background: var(--sfcalc-accent);
+}
+
+.sfcalc__swatch--deposit {
+	background: var(--sfcalc-secondary);
+}
+
+.sfcalc__chart-grid {
+	stroke: var(--sfcalc-border);
+	stroke-dasharray: 4 4;
+}
+
+.sfcalc__chart-axis {
+	fill: var(--sfcalc-muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.sfcalc__chart-deposit {
+	stroke: var(--sfcalc-secondary);
+	stroke-dasharray: 6 5;
+	stroke-width: 2;
+}
+
+.sfcalc__chart-area {
+	fill: var(--sfcalc-accent);
+	fill-opacity: 0.14;
+}
+
+.sfcalc__chart-line {
+	fill: none;
+	stroke: var(--sfcalc-accent);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 3;
+}
+
+.sfcalc__chart-point {
+	fill: var(--sfcalc-accent);
+	stroke: var(--sfcalc-bg);
+	stroke-width: 2;
+}
+
+.sfcalc [hidden] {
+	display: none !important;
+}
