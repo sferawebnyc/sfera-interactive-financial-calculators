@@ -24,7 +24,6 @@
 	var GROUPS = data.colorGroups || {};
 	var SCHEMES = data.schemes || {};
 	var SITE = data.siteColors || {};
-	var TD = 'simple-financial-calculators';
 
 	/* ------------------------------------------------------------------ *
 	 * Color helpers
@@ -119,13 +118,13 @@
 	}
 
 	function SchemePicker(props) {
-		var options = [{ slug: '', label: __('Site colors', TD), colors: SITE }].concat(
+		var options = [{ slug: '', label: __('Site colors', 'simple-financial-calculators'), colors: SITE }].concat(
 			Object.keys(SCHEMES).map(function (slug) {
 				return { slug: slug, label: SCHEMES[slug].label, colors: SCHEMES[slug].colors };
 			})
 		);
 
-		return el('div', { className: 'sfcalc-scheme', role: 'group', 'aria-label': __('Color scheme', TD) },
+		return el('div', { className: 'sfcalc-scheme', role: 'group', 'aria-label': __('Color scheme', 'simple-financial-calculators') },
 			options.map(function (option) {
 				var selected = props.value === option.slug;
 				return el('button', {
@@ -167,7 +166,7 @@
 						el('span', { className: 'sfcalc-color__label' }, config.label),
 						el('span', { className: 'sfcalc-color__help' }, config.help)
 					),
-					isCustom && el('span', { className: 'sfcalc-color__badge' }, __('Custom', TD))
+					isCustom && el('span', { className: 'sfcalc-color__badge' }, __('Custom', 'simple-financial-calculators'))
 				);
 			},
 			renderContent: function () {
@@ -201,10 +200,10 @@
 	function Readability(props) {
 		var colors = props.colors;
 		var checks = [
-			{ label: __('Text on background', TD), ratio: contrast(colors.text, colors.background), min: 4.5 },
-			{ label: __('Field text on field background', TD), ratio: contrast(colors.surfaceText, colors.surface), min: 4.5 },
-			{ label: __('Result on result card', TD), ratio: contrast(colors.accent, colors.surface), min: 3 },
-			{ label: __('Highlight on background', TD), ratio: contrast(colors.highlight, colors.background), min: 3 },
+			{ label: __('Text on background', 'simple-financial-calculators'), ratio: contrast(colors.text, colors.background), min: 4.5 },
+			{ label: __('Field text on field background', 'simple-financial-calculators'), ratio: contrast(colors.surfaceText, colors.surface), min: 4.5 },
+			{ label: __('Result on result card', 'simple-financial-calculators'), ratio: contrast(colors.accent, colors.surface), min: 3 },
+			{ label: __('Highlight on background', 'simple-financial-calculators'), ratio: contrast(colors.highlight, colors.background), min: 3 },
 		].filter(function (check) { return check.ratio !== null; });
 
 		if (!checks.length) {
@@ -215,9 +214,10 @@
 
 		return el('div', { className: 'sfcalc-readability' },
 			el('p', { className: 'sfcalc-readability__title' },
-				__('Readability', TD),
+				__('Readability', 'simple-financial-calculators'),
 				el('span', { className: 'sfcalc-readability__summary ' + (failing ? 'is-warn' : 'is-ok') },
-					failing ? sprintf(__('%d to review', TD), failing) : __('All clear', TD)
+					/* translators: %d: number of color pairs with low contrast. */
+					failing ? sprintf(__('%d to review', 'simple-financial-calculators'), failing) : __('All clear', 'simple-financial-calculators')
 				)
 			),
 			el('ul', null, checks.map(function (check) {
@@ -226,12 +226,13 @@
 					el('span', null, check.label),
 					el('span', {
 						className: 'sfcalc-readability__ratio',
-						title: sprintf(__('Needs at least %s:1', TD), check.min),
+						/* translators: %s: minimum contrast ratio, e.g. 4.5. */
+						title: sprintf(__('Needs at least %s:1', 'simple-financial-calculators'), check.min),
 					}, check.ratio.toFixed(1) + ':1 ' + (pass ? '✓' : '!'))
 				);
 			})),
 			failing > 0 && el('p', { className: 'sfcalc-readability__hint' },
-				__('Low contrast makes figures hard to read, especially on phones and for people with low vision.', TD)
+				__('Low contrast makes figures hard to read, especially on phones and for people with low vision.', 'simple-financial-calculators')
 			)
 		);
 	}
@@ -249,8 +250,9 @@
 		var themePalette = flattenPalette(useThemePalette());
 		var hasChanges = !!attributes.scheme || Object.keys(overrides).length > 0;
 		var resetLabel = attributes.scheme
-			? sprintf(__('Reset to %s', TD), SCHEMES[attributes.scheme] ? SCHEMES[attributes.scheme].label : '')
-			: __('Reset to site color', TD);
+			/* translators: %s: color scheme name. */
+			? sprintf(__('Reset to %s', 'simple-financial-calculators'), SCHEMES[attributes.scheme] ? SCHEMES[attributes.scheme].label : '')
+			: __('Reset to site color', 'simple-financial-calculators');
 
 		var schemePalette = Object.keys(ROLES).map(function (role) {
 			return { name: ROLES[role].label, color: base[role], slug: 'sfcalc-' + role };
@@ -258,9 +260,9 @@
 			return item.color && list.findIndex(function (other) { return other.color === item.color; }) === index;
 		});
 
-		var palette = [{ name: attributes.scheme ? __('Scheme', TD) : __('Site colors', TD), colors: schemePalette }];
+		var palette = [{ name: attributes.scheme ? __('Scheme', 'simple-financial-calculators') : __('Site colors', 'simple-financial-calculators'), colors: schemePalette }];
 		if (themePalette.length) {
-			palette.push({ name: __('Theme', TD), colors: themePalette });
+			palette.push({ name: __('Theme', 'simple-financial-calculators'), colors: themePalette });
 		}
 
 		function setColor(role, value) {
@@ -292,16 +294,16 @@
 		});
 
 		return el(Fragment, null,
-			el(c.PanelBody, { title: __('Color scheme', TD), className: 'sfcalc-panel' },
+			el(c.PanelBody, { title: __('Color scheme', 'simple-financial-calculators'), className: 'sfcalc-panel' },
 				el(SchemePicker, {
 					value: attributes.scheme || '',
 					onChange: function (slug) { setAttributes({ scheme: slug, colors: {} }); },
 				}),
 				el('p', { className: 'sfcalc-panel__note' },
-					__('Picking a scheme replaces any custom colors on this block.', TD)
+					__('Picking a scheme replaces any custom colors on this block.', 'simple-financial-calculators')
 				)
 			),
-			el(c.PanelBody, { title: __('Colors', TD), className: 'sfcalc-panel' },
+			el(c.PanelBody, { title: __('Colors', 'simple-financial-calculators'), className: 'sfcalc-panel' },
 				groups,
 				el(Readability, { colors: colors }),
 				el('div', { className: 'sfcalc-panel__actions' },
@@ -310,8 +312,8 @@
 						size: 'compact',
 						disabled: !hasChanges,
 						onClick: function () { setAttributes({ scheme: '', colors: {} }); },
-					}, __('Use site colors', TD)),
-					data.settingsUrl && el(c.ExternalLink, { href: data.settingsUrl }, __('Edit site colors', TD))
+					}, __('Use site colors', 'simple-financial-calculators')),
+					data.settingsUrl && el(c.ExternalLink, { href: data.settingsUrl }, __('Edit site colors', 'simple-financial-calculators'))
 				)
 			)
 		);
@@ -364,30 +366,30 @@
 				Object.assign(schemeColors(attributes.scheme), attributes.colors || {})
 			);
 
-			var settings = el(c.PanelBody, { title: __('Calculator', TD) },
+			var settings = el(c.PanelBody, { title: __('Calculator', 'simple-financial-calculators') },
 				el(c.SelectControl, {
-					label: __('Calculator type', TD),
+					label: __('Calculator type', 'simple-financial-calculators'),
 					value: attributes.type,
 					options: data.types,
 					onChange: function (value) { setAttributes({ type: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				isSavings && el(c.SelectControl, {
-					label: __('Interest', TD),
+					label: __('Interest', 'simple-financial-calculators'),
 					value: attributes.compounding,
 					options: data.compounding,
 					onChange: function (value) { setAttributes({ compounding: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				isSavings && el(c.SelectControl, {
-					label: __('Rate field label', TD),
+					label: __('Rate field label', 'simple-financial-calculators'),
 					value: attributes.rateLabel,
 					options: data.rateLabels,
 					onChange: function (value) { setAttributes({ rateLabel: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				el(c.TextControl, {
-					label: __('Currency (ISO code)', TD),
+					label: __('Currency (ISO code)', 'simple-financial-calculators'),
 					value: attributes.currency,
 					maxLength: 3,
 					onChange: function (value) { setAttributes({ currency: value.toUpperCase() }); },
@@ -395,16 +397,16 @@
 				})
 			);
 
-			var copy = el(c.PanelBody, { title: __('Text', TD), initialOpen: false },
+			var copy = el(c.PanelBody, { title: __('Text', 'simple-financial-calculators'), initialOpen: false },
 				el(c.TextControl, {
-					label: __('Headline', TD),
-					help: __('Leave empty to use the default for this calculator type.', TD),
+					label: __('Headline', 'simple-financial-calculators'),
+					help: __('Leave empty to use the default for this calculator type.', 'simple-financial-calculators'),
 					value: attributes.headline,
 					onChange: function (value) { setAttributes({ headline: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				el(c.SelectControl, {
-					label: __('Heading level', TD),
+					label: __('Heading level', 'simple-financial-calculators'),
 					value: String(attributes.headingLevel),
 					options: [
 						{ value: '2', label: 'H2' },
@@ -415,8 +417,8 @@
 					__nextHasNoMarginBottom: true,
 				}),
 				el(c.TextareaControl, {
-					label: __('Description', TD),
-					help: __('Leave empty to use the default for this calculator type.', TD),
+					label: __('Description', 'simple-financial-calculators'),
+					help: __('Leave empty to use the default for this calculator type.', 'simple-financial-calculators'),
 					value: attributes.description,
 					onChange: function (value) { setAttributes({ description: value }); },
 					__nextHasNoMarginBottom: true,

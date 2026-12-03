@@ -5,6 +5,10 @@
  * @package SimpleFinancialCalculators
  */
 
+if (! defined('ABSPATH')) {
+	exit;
+}
+
 return [
 	'dependencies' => [
 		'wp-blocks',

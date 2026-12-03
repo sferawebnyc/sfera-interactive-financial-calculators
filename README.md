@@ -11,7 +11,7 @@ Accessible **loan**, **mortgage**, and **savings / certificate** calculators for
 - Assets load only on pages that show a calculator
 - Ready for translation
 
-**[Live demo →](https://YOUR-USERNAME.github.io/simple-financial-calculators/)**
+**[Live demo →](https://sferawebnyc.github.io/simple-financial-calculators/)**
 
 ## Installation
 
@@ -163,6 +163,9 @@ assets/controls.css                Scheme picker / color controls (editor + sett
 assets/admin.js, admin.css         Settings page
 tests/calculator.test.js           Math unit tests
 bin/build-demo.php                 Generates docs/ (GitHub Pages demo)
+bin/build-zip.sh                   Builds the WordPress.org release zip
+.wordpress-org/                    Directory icon, banner, screenshots
+.github/workflows/deploy.yml       Publishes tagged releases to WordPress.org
 ```
 
 Run the math tests (Node 18+):
@@ -178,6 +181,23 @@ php bin/build-demo.php
 ```
 
 To publish the demo, turn on GitHub Pages for the `docs/` folder on `main`.
+
+## Releasing to WordPress.org
+
+Build the release zip (leaves out everything in `.distignore`):
+
+```bash
+bin/build-zip.sh
+```
+
+**First release:** upload `dist/simple-financial-calculators.zip` at [wordpress.org/plugins/developers/add](https://wordpress.org/plugins/developers/add/) and wait for the review team's approval.
+
+**After approval:** add `SVN_USERNAME` and `SVN_PASSWORD` as GitHub Actions secrets. Then each release is:
+
+1. Bump the version in `simple-financial-calculators.php` (header and `SFCALC_VERSION`) and in `readme.txt` (`Stable tag` and changelog).
+2. Commit, then tag and push the tag: `git tag 1.0.1 && git push origin 1.0.1`.
+
+The workflow checks that the tag matches both versions, then publishes to SVN, including the images in `.wordpress-org/`.
 
 ## License
 

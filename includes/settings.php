@@ -226,12 +226,12 @@ function sfcalc_render_settings_page(): void {
 							<h2 class="sfcalc-card__title"><?php esc_html_e('Preview', 'simple-financial-calculators'); ?></h2>
 							<div class="sfcalc-segmented" role="tablist" aria-label="<?php esc_attr_e('Calculator to preview', 'simple-financial-calculators'); ?>">
 								<?php $first = true; foreach ($previews as $type => $label) : ?>
-									<button type="button" role="tab" id="sfcalc-tab-<?php echo esc_attr($type); ?>" aria-controls="sfcalc-panel-<?php echo esc_attr($type); ?>" aria-selected="<?php echo $first ? 'true' : 'false'; ?>" tabindex="<?php echo $first ? '0' : '-1'; ?>" data-sfcalc-tab="<?php echo esc_attr($type); ?>"><?php echo esc_html($label); ?></button>
+									<button type="button" role="tab" id="sfcalc-tab-<?php echo esc_attr($type); ?>" aria-controls="sfcalc-panel-<?php echo esc_attr($type); ?>" aria-selected="<?php echo esc_attr($first ? 'true' : 'false'); ?>" tabindex="<?php echo esc_attr($first ? '0' : '-1'); ?>" data-sfcalc-tab="<?php echo esc_attr($type); ?>"><?php echo esc_html($label); ?></button>
 								<?php $first = false; endforeach; ?>
 							</div>
 						</div>
 						<?php $first = true; foreach ($previews as $type => $label) : ?>
-							<div role="tabpanel" id="sfcalc-panel-<?php echo esc_attr($type); ?>" aria-labelledby="sfcalc-tab-<?php echo esc_attr($type); ?>" data-sfcalc-panel="<?php echo esc_attr($type); ?>" <?php echo $first ? '' : 'hidden'; ?>>
+							<div role="tabpanel" id="sfcalc-panel-<?php echo esc_attr($type); ?>" aria-labelledby="sfcalc-tab-<?php echo esc_attr($type); ?>" data-sfcalc-panel="<?php echo esc_attr($type); ?>" <?php echo esc_attr($first ? '' : 'hidden'); ?>>
 								<?php
 								echo sfcalc_render(['type' => $type, 'heading_tag' => 'h3']); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 								?>

@@ -1,8 +1,12 @@
+# Files left out of the WordPress.org release (used by bin/build-zip.sh and the deploy workflow).
 /.git
 /.github
+/.wordpress-org
+/.gitignore
+/.distignore
 /bin
 /docs
 /tests
-/.gitignore
-/.distignore
+/dist
 /README.md
+.DS_Store
