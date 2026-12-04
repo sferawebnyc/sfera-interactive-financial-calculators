@@ -58,6 +58,7 @@ $html = <<<HTML
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Simple Financial Calculators: Demo</title>
+	<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="assets/calculator.css">
 	<link rel="stylesheet" href="assets/controls.css">
 	<style>
@@ -111,5 +112,6 @@ file_put_contents($root . '/docs/index.html', $html);
 copy($root . '/assets/calculator.css', $root . '/docs/assets/calculator.css');
 copy($root . '/assets/calculator.js', $root . '/docs/assets/calculator.js');
 copy($root . '/assets/controls.css', $root . '/docs/assets/controls.css');
+copy($root . '/.wordpress-org/icon.svg', $root . '/docs/assets/icon.svg');
 
 echo "Built docs/index.html\n";
