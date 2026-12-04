@@ -1,5 +1,5 @@
 === Simple Financial Calculators ===
-Contributors: sferawebnyc
+Contributors: stanfelix
 Tags: calculator, loan calculator, mortgage calculator, savings calculator, finance
 Requires at least: 6.3
 Tested up to: 7.1
