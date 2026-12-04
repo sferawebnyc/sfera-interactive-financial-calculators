@@ -19,5 +19,5 @@ return [
 		'wp-server-side-render',
 		'sfcalc',
 	],
-	'version'      => '1.0.0',
+	'version'      => (string) filemtime(__DIR__ . '/editor.js'),
 ];

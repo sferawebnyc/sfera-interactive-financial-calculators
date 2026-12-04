@@ -67,9 +67,9 @@ function sfcalc_add_settings_page(): void {
 
 		wp_enqueue_style('wp-color-picker');
 		wp_enqueue_style('sfcalc');
-		wp_enqueue_style('sfcalc-controls', SFCALC_URL . 'assets/controls.css', [], SFCALC_VERSION);
-		wp_enqueue_style('sfcalc-admin', SFCALC_URL . 'assets/admin.css', ['wp-color-picker', 'sfcalc-controls'], SFCALC_VERSION);
-		wp_enqueue_script('sfcalc-admin', SFCALC_URL . 'assets/admin.js', ['jquery', 'wp-color-picker', 'sfcalc'], SFCALC_VERSION, true);
+		wp_enqueue_style('sfcalc-controls', SFCALC_URL . 'assets/controls.css', [], sfcalc_asset_version('assets/controls.css'));
+		wp_enqueue_style('sfcalc-admin', SFCALC_URL . 'assets/admin.css', ['wp-color-picker', 'sfcalc-controls'], sfcalc_asset_version('assets/admin.css'));
+		wp_enqueue_script('sfcalc-admin', SFCALC_URL . 'assets/admin.js', ['jquery', 'wp-color-picker', 'sfcalc'], sfcalc_asset_version('assets/admin.js'), true);
 		wp_localize_script(
 			'sfcalc-admin',
 			'sfcalcAdmin',
@@ -78,6 +78,7 @@ function sfcalc_add_settings_page(): void {
 				'schemes'  => sfcalc_color_schemes(),
 				'defaults' => sfcalc_default_colors(),
 				'saved'    => sfcalc_effective_site_colors(),
+				'checks'   => sfcalc_contrast_checks(),
 				'i18n'     => [
 					'allClear'  => __('All clear', 'simple-financial-calculators'),
 					/* translators: %d: number of color pairs with low contrast. */
@@ -150,11 +151,11 @@ function sfcalc_render_settings_page(): void {
 			<?php esc_html_e('Choose the colors every calculator on your site uses. A block or shortcode can still pick its own scheme or colors.', 'simple-financial-calculators'); ?>
 		</p>
 
-		<form method="post" action="options.php" class="sfcalc-settings__form" data-sfcalc-settings>
-			<?php settings_fields('sfcalc'); ?>
+		<?php // The preview holds its own <form> elements, so it sits beside the settings form, never inside it. ?>
+		<div class="sfcalc-settings__layout" data-sfcalc-settings>
+				<form method="post" action="options.php" class="sfcalc-settings__controls" data-sfcalc-form>
+					<?php settings_fields('sfcalc'); ?>
 
-			<div class="sfcalc-settings__layout">
-				<div class="sfcalc-settings__controls">
 					<section class="sfcalc-card" aria-labelledby="sfcalc-schemes-title">
 						<h2 id="sfcalc-schemes-title" class="sfcalc-card__title"><?php esc_html_e('Start from a scheme', 'simple-financial-calculators'); ?></h2>
 						<p class="sfcalc-card__help"><?php esc_html_e('Apply a ready-made palette, then fine-tune any color below.', 'simple-financial-calculators'); ?></p>
@@ -202,10 +203,9 @@ function sfcalc_render_settings_page(): void {
 								<span class="sfcalc-readability__summary" data-sfcalc-readability-summary></span>
 							</p>
 							<ul data-sfcalc-readability-list>
-								<li data-pair="text,background" data-min="4.5"><span><?php esc_html_e('Text on background', 'simple-financial-calculators'); ?></span><span class="sfcalc-readability__ratio"></span></li>
-								<li data-pair="surfaceText,surface" data-min="4.5"><span><?php esc_html_e('Field text on field background', 'simple-financial-calculators'); ?></span><span class="sfcalc-readability__ratio"></span></li>
-								<li data-pair="accent,surface" data-min="3"><span><?php esc_html_e('Result on result card', 'simple-financial-calculators'); ?></span><span class="sfcalc-readability__ratio"></span></li>
-								<li data-pair="highlight,background" data-min="3"><span><?php esc_html_e('Highlight on background', 'simple-financial-calculators'); ?></span><span class="sfcalc-readability__ratio"></span></li>
+								<?php foreach (sfcalc_contrast_checks() as $key => $check) : ?>
+									<li data-check="<?php echo esc_attr($key); ?>"><span><?php echo esc_html($check['label']); ?></span><span class="sfcalc-readability__ratio"></span></li>
+								<?php endforeach; ?>
 							</ul>
 							<p class="sfcalc-readability__hint" data-sfcalc-readability-hint hidden>
 								<?php esc_html_e('Low contrast makes figures hard to read, especially on phones and for people with low vision. Aim for the ratio shown on each line.', 'simple-financial-calculators'); ?>
@@ -218,7 +218,7 @@ function sfcalc_render_settings_page(): void {
 						<button type="button" class="button" data-sfcalc-reset><?php esc_html_e('Reset to defaults', 'simple-financial-calculators'); ?></button>
 						<span class="sfcalc-settings__status" data-sfcalc-status aria-live="polite"></span>
 					</div>
-				</div>
+				</form>
 
 				<div class="sfcalc-settings__preview">
 					<div class="sfcalc-card sfcalc-card--preview">
@@ -240,8 +240,7 @@ function sfcalc_render_settings_page(): void {
 						<p class="sfcalc-preview__note"><?php esc_html_e('Try the inputs: the preview is a working calculator.', 'simple-financial-calculators'); ?></p>
 					</div>
 				</div>
-			</div>
-		</form>
+		</div>
 	</div>
 	<?php
 }

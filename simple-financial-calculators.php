@@ -37,6 +37,16 @@ if (is_admin()) {
 }
 
 /**
+ * Asset version: the plugin version plus the file's modification time, so
+ * browsers always fetch a changed file (after an update or a local edit).
+ */
+function sfcalc_asset_version(string $relative_path): string {
+	$file = SFCALC_DIR . $relative_path;
+
+	return file_exists($file) ? SFCALC_VERSION . '.' . filemtime($file) : SFCALC_VERSION;
+}
+
+/**
  * Registers the shared front-end assets. They are enqueued only when a
  * calculator renders, so pages without one load nothing extra.
  */
@@ -45,14 +55,14 @@ function sfcalc_register_assets(): void {
 		'sfcalc',
 		SFCALC_URL . 'assets/calculator.css',
 		[],
-		SFCALC_VERSION
+		sfcalc_asset_version('assets/calculator.css')
 	);
 
 	wp_register_script(
 		'sfcalc',
 		SFCALC_URL . 'assets/calculator.js',
 		[],
-		SFCALC_VERSION,
+		sfcalc_asset_version('assets/calculator.js'),
 		['in_footer' => true, 'strategy' => 'defer']
 	);
 

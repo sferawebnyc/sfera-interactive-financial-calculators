@@ -43,27 +43,50 @@
 		return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
 	}
 
-	function contrast(a, b) {
-		var ra = toRgb(a);
-		var rb = toRgb(b);
-		if (!ra || !rb) {
-			return null;
-		}
-		var la = luminance(ra);
-		var lb = luminance(rb);
+	function ratio(a, b) {
+		var la = luminance(a);
+		var lb = luminance(b);
 		return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+	}
+
+	/** Lowest ratio for one check from sfcalc_contrast_checks(), or null. */
+	function checkRatio(check) {
+		var lowest = null;
+
+		check.pairs.every(function (pair) {
+			var fg = toRgb(colors[pair[0]]);
+			var over = toRgb(colors[pair[1]]);
+			var against = toRgb(colors[pair[3]]);
+
+			if (!fg || !over || !against) {
+				lowest = null;
+				return false;
+			}
+
+			var mixed = fg.map(function (ch, i) { return ch * pair[2] + over[i] * (1 - pair[2]); });
+			var r = ratio(mixed, against);
+			lowest = lowest === null ? r : Math.min(lowest, r);
+			return true;
+		});
+
+		return lowest;
 	}
 
 	function updateReadability() {
 		var failing = 0;
+		var checks = data.checks || {};
 		var $box = $form.find('[data-sfcalc-readability]');
 
-		$box.find('li[data-pair]').each(function () {
+		$box.find('li[data-check]').each(function () {
 			var $li = $(this);
-			var pair = $li.attr('data-pair').split(',');
-			var min = Number($li.attr('data-min'));
-			var ratio = contrast(colors[pair[0]], colors[pair[1]]);
-			var pass = ratio === null || ratio >= min;
+			var check = checks[$li.attr('data-check')];
+			if (!check) {
+				return;
+			}
+
+			var min = Number(check.min);
+			var value = checkRatio(check);
+			var pass = value === null || value >= min;
 
 			if (!pass) {
 				failing += 1;
@@ -71,7 +94,7 @@
 
 			$li.toggleClass('is-ok', pass).toggleClass('is-warn', !pass);
 			$li.find('.sfcalc-readability__ratio')
-				.text(ratio === null ? '—' : ratio.toFixed(1) + ':1 ' + (pass ? '✓' : '!'))
+				.text(value === null ? '—' : value.toFixed(1) + ':1 ' + (pass ? '✓' : '!'))
 				.attr('title', (t.needs || '%s').replace('%s', String(min)));
 		});
 
@@ -220,7 +243,7 @@
 		}
 	});
 
-	$form.on('submit', function () {
+	$form.find('[data-sfcalc-form]').on('submit', function () {
 		saved = $.extend({}, colors);
 	});
 

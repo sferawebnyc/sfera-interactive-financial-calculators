@@ -95,6 +95,10 @@ function sfcalc_color_groups(): array {
 /**
  * Ready-made color schemes. Filter with `sfcalc_color_schemes` to add your own.
  *
+ * Every scheme meets WCAG 2.2 AA: 4.5:1 for all text (including the lighter
+ * secondary text), 3:1 for field outlines, the focus ring, and chart lines.
+ * `php bin/check-contrast.php` verifies this.
+ *
  * @return array<string, array{label: string, colors: array<string, string>}>
  */
 function sfcalc_color_schemes(): array {
@@ -107,7 +111,7 @@ function sfcalc_color_schemes(): array {
 				'surface'     => '#ffffff',
 				'surfaceText' => '#181d27',
 				'accent'      => '#1e4d36',
-				'highlight'   => '#d97706',
+				'highlight'   => '#c75c00',
 				'secondary'   => '#b45309',
 			],
 		],
@@ -119,7 +123,7 @@ function sfcalc_color_schemes(): array {
 				'surface'     => '#ffffff',
 				'surfaceText' => '#0f2233',
 				'accent'      => '#0b5cad',
-				'highlight'   => '#0ea5e9',
+				'highlight'   => '#0284c7',
 				'secondary'   => '#64748b',
 			],
 		],
@@ -132,7 +136,7 @@ function sfcalc_color_schemes(): array {
 				'surfaceText' => '#111827',
 				'accent'      => '#111827',
 				'highlight'   => '#6366f1',
-				'secondary'   => '#9ca3af',
+				'secondary'   => '#6b7280',
 			],
 		],
 		'plum'     => [
@@ -155,7 +159,7 @@ function sfcalc_color_schemes(): array {
 				'surface'     => '#ffffff',
 				'surfaceText' => '#2b1608',
 				'accent'      => '#b4330a',
-				'highlight'   => '#f59e0b',
+				'highlight'   => '#c05600',
 				'secondary'   => '#78716c',
 			],
 		],
@@ -301,3 +305,147 @@ function sfcalc_add_site_color_css(): void {
 	}
 }
 add_action('init', 'sfcalc_add_site_color_css', 6);
+
+/**
+ * WCAG 2.2 AA contrast checks, shared by the settings page, the block editor,
+ * and bin/check-contrast.php.
+ *
+ * Each pair is [foreground, drawn over, opacity, compared against]: the
+ * foreground role is mixed over the second role at the given opacity (as the
+ * CSS does with color-mix) and compared with the last role. A check passes
+ * when every pair reaches `min`.
+ *
+ * @return array<string, array{label: string, min: float, pairs: array<int, array{0: string, 1: string, 2: float, 3: string}>}>
+ */
+function sfcalc_contrast_checks(): array {
+	return [
+		'text'      => [
+			'label' => __('Text on background', 'simple-financial-calculators'),
+			'min'   => 4.5,
+			'pairs' => [
+				['text', 'background', 1.0, 'background'],
+				['text', 'background', 0.72, 'background'], // Secondary text (--sfcalc-muted).
+			],
+		],
+		'fieldText' => [
+			'label' => __('Field text on field background', 'simple-financial-calculators'),
+			'min'   => 4.5,
+			'pairs' => [
+				['surfaceText', 'surface', 1.0, 'surface'],
+				['surfaceText', 'surface', 0.72, 'surface'],
+			],
+		],
+		'result'    => [
+			// The result figure is large bold text, so 3:1 is the AA minimum.
+			'label' => __('Result on result card', 'simple-financial-calculators'),
+			'min'   => 3.0,
+			'pairs' => [
+				['accent', 'surface', 1.0, 'surface'],
+			],
+		],
+		'outline'   => [
+			'label' => __('Field outlines', 'simple-financial-calculators'),
+			'min'   => 3.0,
+			'pairs' => [
+				['surfaceText', 'surface', 0.55, 'surface'], // --sfcalc-field-border.
+				['surfaceText', 'surface', 0.55, 'background'],
+			],
+		],
+		'highlight' => [
+			'label' => __('Focus ring and result outline', 'simple-financial-calculators'),
+			'min'   => 3.0,
+			'pairs' => [
+				['highlight', 'background', 1.0, 'background'],
+			],
+		],
+		'chart'     => [
+			'label' => __('Chart lines', 'simple-financial-calculators'),
+			'min'   => 3.0,
+			'pairs' => [
+				['accent', 'background', 1.0, 'background'],
+				['secondary', 'background', 1.0, 'background'],
+			],
+		],
+	];
+}
+
+/**
+ * Parses #rgb / #rrggbb / rgb() into [r, g, b], or null.
+ *
+ * @return array{0: float, 1: float, 2: float}|null
+ */
+function sfcalc_parse_rgb(string $color): ?array {
+	$color = strtolower(trim($color));
+
+	if (preg_match('/^#([0-9a-f]{3})$/', $color, $m)) {
+		$color = '#' . $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2];
+	}
+
+	if (preg_match('/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/', $color, $m)) {
+		return [(float) hexdec($m[1]), (float) hexdec($m[2]), (float) hexdec($m[3])];
+	}
+
+	if (preg_match('/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/', $color, $m)) {
+		return [(float) $m[1], (float) $m[2], (float) $m[3]];
+	}
+
+	return null;
+}
+
+/**
+ * WCAG contrast ratio between two parsed colors.
+ *
+ * @param array{0: float, 1: float, 2: float} $a
+ * @param array{0: float, 1: float, 2: float} $b
+ */
+function sfcalc_contrast_ratio(array $a, array $b): float {
+	$luminance = static function (array $rgb): float {
+		$channel = static function (float $value): float {
+			$value /= 255;
+			return $value <= 0.03928 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+		};
+		return 0.2126 * $channel($rgb[0]) + 0.7152 * $channel($rgb[1]) + 0.0722 * $channel($rgb[2]);
+	};
+
+	$la = $luminance($a);
+	$lb = $luminance($b);
+
+	return (max($la, $lb) + 0.05) / (min($la, $lb) + 0.05);
+}
+
+/**
+ * Runs the contrast checks on a full set of colors.
+ *
+ * @param array<string, string> $colors Role => color.
+ * @return array<string, float|null> Check key => lowest ratio, or null if a color could not be parsed.
+ */
+function sfcalc_check_contrast(array $colors): array {
+	$results = [];
+
+	foreach (sfcalc_contrast_checks() as $key => $check) {
+		$lowest = null;
+
+		foreach ($check['pairs'] as [$fg_role, $over_role, $alpha, $against_role]) {
+			$fg      = sfcalc_parse_rgb((string) ($colors[ $fg_role ] ?? ''));
+			$over    = sfcalc_parse_rgb((string) ($colors[ $over_role ] ?? ''));
+			$against = sfcalc_parse_rgb((string) ($colors[ $against_role ] ?? ''));
+
+			if (null === $fg || null === $over || null === $against) {
+				$lowest = null;
+				break;
+			}
+
+			$mixed  = [
+				$fg[0] * $alpha + $over[0] * (1 - $alpha),
+				$fg[1] * $alpha + $over[1] * (1 - $alpha),
+				$fg[2] * $alpha + $over[2] * (1 - $alpha),
+			];
+			$ratio  = sfcalc_contrast_ratio($mixed, $against);
+			$lowest = null === $lowest ? $ratio : min($lowest, $ratio);
+		}
+
+		$results[ $key ] = $lowest;
+	}
+
+	return $results;
+}

@@ -29,6 +29,9 @@ mkdir -p "$BUILD/$SLUG"
 
 rsync -a --exclude-from="$ROOT/.distignore" "$ROOT/" "$BUILD/$SLUG/"
 
+# Every built-in color scheme must meet WCAG 2.2 AA.
+php "$ROOT/bin/check-contrast.php" > /dev/null || { php "$ROOT/bin/check-contrast.php" | grep -B20 FAIL >&2; echo "Contrast check failed." >&2; exit 1; }
+
 # Lint every PHP file that ships.
 find "$BUILD/$SLUG" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
 

@@ -31,8 +31,9 @@
 
 	var SAFE_COLOR = /^(#[0-9a-f]{3,8}|(rgba?|hsla?)\([0-9a-z.%\s,\/+-]+\)|var\(--wp--preset--color--[a-z0-9-]+\)|[a-z]{3,20})$/i;
 
+	/** A copy of a scheme's colors, so callers can never change the shared scheme. */
 	function schemeColors(slug) {
-		return slug && SCHEMES[slug] ? SCHEMES[slug].colors : {};
+		return slug && SCHEMES[slug] ? Object.assign({}, SCHEMES[slug].colors) : {};
 	}
 
 	/** Base colors before individual overrides: scheme, else site colors. */
@@ -62,15 +63,42 @@
 		return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
 	}
 
-	function contrast(a, b) {
-		var ra = toRgb(a);
-		var rb = toRgb(b);
-		if (!ra || !rb) {
-			return null;
-		}
-		var la = luminance(ra);
-		var lb = luminance(rb);
+	function ratio(a, b) {
+		var la = luminance(a);
+		var lb = luminance(b);
 		return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+	}
+
+	/**
+	 * Runs the WCAG checks defined in PHP (sfcalc_contrast_checks()). Each pair
+	 * mixes a foreground over a background at an opacity, as the CSS does, and
+	 * compares the result with another color. Returns the lowest ratio per check.
+	 */
+	function runChecks(colors) {
+		var checks = data.contrastChecks || {};
+
+		return Object.keys(checks).map(function (key) {
+			var check = checks[key];
+			var lowest = null;
+
+			check.pairs.every(function (pair) {
+				var fg = toRgb(colors[pair[0]]);
+				var over = toRgb(colors[pair[1]]);
+				var against = toRgb(colors[pair[3]]);
+
+				if (!fg || !over || !against) {
+					lowest = null;
+					return false;
+				}
+
+				var mixed = fg.map(function (ch, i) { return ch * pair[2] + over[i] * (1 - pair[2]); });
+				var r = ratio(mixed, against);
+				lowest = lowest === null ? r : Math.min(lowest, r);
+				return true;
+			});
+
+			return { key: key, label: check.label, min: Number(check.min), ratio: lowest };
+		});
 	}
 
 	function cssFor(selector, colors) {
@@ -199,12 +227,7 @@
 
 	function Readability(props) {
 		var colors = props.colors;
-		var checks = [
-			{ label: __('Text on background', 'simple-financial-calculators'), ratio: contrast(colors.text, colors.background), min: 4.5 },
-			{ label: __('Field text on field background', 'simple-financial-calculators'), ratio: contrast(colors.surfaceText, colors.surface), min: 4.5 },
-			{ label: __('Result on result card', 'simple-financial-calculators'), ratio: contrast(colors.accent, colors.surface), min: 3 },
-			{ label: __('Highlight on background', 'simple-financial-calculators'), ratio: contrast(colors.highlight, colors.background), min: 3 },
-		].filter(function (check) { return check.ratio !== null; });
+		var checks = runChecks(colors).filter(function (check) { return check.ratio !== null; });
 
 		if (!checks.length) {
 			return null;
@@ -222,7 +245,7 @@
 			),
 			el('ul', null, checks.map(function (check) {
 				var pass = check.ratio >= check.min;
-				return el('li', { key: check.label, className: pass ? 'is-ok' : 'is-warn' },
+				return el('li', { key: check.key, className: pass ? 'is-ok' : 'is-warn' },
 					el('span', null, check.label),
 					el('span', {
 						className: 'sfcalc-readability__ratio',
@@ -363,7 +386,7 @@
 			var blockProps = be.useBlockProps();
 			var colorCss = cssFor(
 				'#' + blockProps.id + ' .sfcalc',
-				Object.assign(schemeColors(attributes.scheme), attributes.colors || {})
+				Object.assign({}, schemeColors(attributes.scheme), attributes.colors || {})
 			);
 
 			var settings = el(c.PanelBody, { title: __('Calculator', 'simple-financial-calculators') },

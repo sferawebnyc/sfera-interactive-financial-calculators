@@ -22,11 +22,11 @@ Add a live loan, mortgage, or savings / certificate calculator to any page with 
 
 = Colors without code =
 
-* Six ready-made color schemes, including a dark scheme
+* Six ready-made color schemes, including a dark scheme, all meeting WCAG 2.2 AA contrast
 * Seven adjustable colors with plain-language names
 * Site-wide colors under **Settings → Financial Calculators**, with a working live preview
 * Per-block colors in the editor's Styles tab, and per-shortcode colors through attributes
-* A built-in readability check flags color pairs with low contrast
+* A built-in readability check tests your custom colors against the same WCAG contrast rules
 
 = Built to fit in =
 

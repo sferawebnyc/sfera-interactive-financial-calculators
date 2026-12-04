@@ -272,7 +272,7 @@
 			chart.hidden = false;
 
 			var width = Math.max(Math.round(chart.getBoundingClientRect().width), 280);
-			var height = Math.max(210, Math.round(width * 0.36));
+			var height = Math.min(320, Math.max(210, Math.round(width * 0.36)));
 			var minValue = deposit;
 			var maxValue = Math.max(maturityValue, deposit * 1.02);
 			var range = Math.max(maxValue - minValue, 1);

@@ -26,7 +26,7 @@ add_action('init', 'sfcalc_register_block');
  * Passes option lists to the editor script so PHP stays the single source.
  */
 function sfcalc_editor_data(): void {
-	wp_enqueue_style('sfcalc-controls', SFCALC_URL . 'assets/controls.css', ['wp-components'], SFCALC_VERSION);
+	wp_enqueue_style('sfcalc-controls', SFCALC_URL . 'assets/controls.css', ['wp-components'], sfcalc_asset_version('assets/controls.css'));
 
 	$types = [];
 	foreach (sfcalc_calculator_types() as $slug => $config) {
@@ -52,6 +52,7 @@ function sfcalc_editor_data(): void {
 				'colorGroups' => sfcalc_color_groups(),
 				'schemes'     => sfcalc_color_schemes(),
 				'siteColors'  => sfcalc_effective_site_colors(),
+				'contrastChecks' => sfcalc_contrast_checks(),
 				'settingsUrl' => current_user_can('manage_options') ? admin_url('options-general.php?page=sfcalc') : '',
 			]
 		) . ';',

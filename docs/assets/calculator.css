@@ -12,12 +12,14 @@
 	--sfcalc-surface: #ffffff;
 	--sfcalc-surface-text: #181d27;
 	--sfcalc-accent: #1e4d36;
-	--sfcalc-highlight: #d97706;
+	--sfcalc-highlight: #c75c00;
 	--sfcalc-secondary: #b45309;
 
 	/* Derived from the current text color, so they suit light and dark schemes. */
 	--sfcalc-muted: color-mix(in srgb, currentColor 72%, transparent);
 	--sfcalc-border: color-mix(in srgb, currentColor 18%, transparent);
+	/* Field outlines must reach 3:1 against the field and the panel (WCAG 1.4.11). */
+	--sfcalc-field-border: color-mix(in srgb, currentColor 55%, transparent);
 
 	--sfcalc-radius: 0.875rem;
 	--sfcalc-gap: 1rem;
@@ -71,7 +73,7 @@
 
 .sfcalc__field input {
 	background: var(--sfcalc-surface);
-	border: 1px solid var(--sfcalc-border);
+	border: 1px solid var(--sfcalc-field-border);
 	border-radius: 0.5rem;
 	color: var(--sfcalc-surface-text);
 	font: inherit;

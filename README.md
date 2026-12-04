@@ -7,7 +7,7 @@ Accessible **loan**, **mortgage**, and **savings / certificate** calculators for
 - Savings support monthly, daily, or simple (non-compounding) interest
 - Any currency (ISO 4217), formatted for the visitor's locale with `Intl.NumberFormat`
 - **Color customization without code**: six ready-made schemes, seven adjustable colors, a live preview, and a built-in contrast check, set site-wide, per block, or per shortcode
-- Accessible: real `<label>`s, `aria-live` results, a labelled chart with a text summary, visible focus states
+- Accessible: real `<label>`s, `aria-live` results, a labelled chart with a text summary, visible focus states. **Every built-in color scheme meets WCAG 2.2 AA contrast**, checked automatically on each release.
 - Assets load only on pages that show a calculator
 - Ready for translation
 
@@ -93,6 +93,21 @@ Colors are applied in layers, with later layers winning:
 
 Muted text and borders are mixed from the current text color, so they work on light and dark schemes alike.
 
+### Accessibility
+
+Every built-in scheme meets WCAG 2.2 AA:
+
+| Check | Minimum |
+| --- | --- |
+| Text and secondary text on the panel | 4.5:1 |
+| Field text and the result label on fields | 4.5:1 |
+| Result figure on the result card (large text) | 3:1 |
+| Field outlines against the field and the panel | 3:1 |
+| Focus ring and result outline | 3:1 |
+| Chart line and reference line | 3:1 |
+
+`php bin/check-contrast.php` runs these checks on every scheme (and `bin/build-zip.sh` refuses to build if one fails). The same checks power the **Readability** panel in the block editor and on the settings page, so custom colors get the same feedback.
+
 You can still set the colors in CSS:
 
 ```css
@@ -164,6 +179,8 @@ assets/admin.js, admin.css         Settings page
 tests/calculator.test.js           Math unit tests
 bin/build-demo.php                 Generates docs/ (GitHub Pages demo)
 bin/build-zip.sh                   Builds the WordPress.org release zip
+bin/check-contrast.php             WCAG contrast check for every scheme
+bin/wp-stubs.php                   WordPress stubs for the bin/ scripts
 .wordpress-org/                    Directory icon, banner, screenshots
 .github/workflows/deploy.yml       Publishes tagged releases to WordPress.org
 ```
