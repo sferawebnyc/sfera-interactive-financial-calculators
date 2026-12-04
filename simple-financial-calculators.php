@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Simple Financial Calculators
- * Plugin URI:        https://github.com/sferawebnyc/simple-financial-calculators
+ * Plugin URI:        https://sferawebnyc.github.io/simple-financial-calculators/
  * Description:       Accessible loan, mortgage, and savings calculators as a block and a shortcode, with color schemes and a live preview.
  * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
- * Author:            sferawebnyc
- * Author URI:        https://github.com/sferawebnyc
+ * Author:            Stan Felix
+ * Author URI:        https://sferainteractive.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       simple-financial-calculators

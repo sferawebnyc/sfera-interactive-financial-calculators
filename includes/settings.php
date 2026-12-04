@@ -111,6 +111,23 @@ function sfcalc_plugin_action_links(array $links): array {
 add_filter('plugin_action_links_' . plugin_basename(SFCALC_FILE), 'sfcalc_plugin_action_links');
 
 /**
+ * "View on GitHub" link in the plugin's row on the Plugins screen, beside
+ * "Visit plugin site".
+ *
+ * @param array<int|string, string> $links
+ * @param string                    $file
+ * @return array<int|string, string>
+ */
+function sfcalc_plugin_row_meta(array $links, string $file): array {
+	if (plugin_basename(SFCALC_FILE) === $file) {
+		$links[] = '<a href="https://github.com/sferawebnyc/simple-financial-calculators">' . esc_html__('View on GitHub', 'simple-financial-calculators') . '</a>';
+	}
+
+	return $links;
+}
+add_filter('plugin_row_meta', 'sfcalc_plugin_row_meta', 10, 2);
+
+/**
  * Small scheme thumbnail (shared look with the block editor picker).
  *
  * @param array<string, string> $colors
