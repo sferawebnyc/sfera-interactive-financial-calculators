@@ -23,11 +23,11 @@ require $root . '/includes/render.php';
 require $root . '/includes/shortcode.php';
 
 $examples = [
-	['[financial_calculator type="loan"]', ['type' => 'loan']],
-	['[financial_calculator type="mortgage"]', ['type' => 'mortgage']],
-	['[financial_calculator type="savings" rate_label="apy" deposit="5000" months="24"]', ['type' => 'savings', 'rate_label' => 'apy', 'deposit' => '5000', 'months' => '24']],
-	['[financial_calculator type="savings" compounding="simple" headline="Share Certificate" scheme="midnight"]', ['type' => 'savings', 'compounding' => 'simple', 'headline' => 'Share Certificate', 'scheme' => 'midnight'], true],
-	['[financial_calculator type="loan" headline="Auto Loan" accent="#7c3aed" highlight="#7c3aed" background="#f5f3ff"]', ['type' => 'loan', 'headline' => 'Auto Loan', 'accent' => '#7c3aed', 'highlight' => '#7c3aed', 'background' => '#f5f3ff'], true],
+	['[sfcalc_calculator type="loan"]', ['type' => 'loan']],
+	['[sfcalc_calculator type="mortgage"]', ['type' => 'mortgage']],
+	['[sfcalc_calculator type="savings" rate_label="apy" deposit="5000" months="24"]', ['type' => 'savings', 'rate_label' => 'apy', 'deposit' => '5000', 'months' => '24']],
+	['[sfcalc_calculator type="savings" compounding="simple" headline="Share Certificate" scheme="midnight"]', ['type' => 'savings', 'compounding' => 'simple', 'headline' => 'Share Certificate', 'scheme' => 'midnight'], true],
+	['[sfcalc_calculator type="loan" headline="Auto Loan" accent="#7c3aed" highlight="#7c3aed" background="#f5f3ff"]', ['type' => 'loan', 'headline' => 'Auto Loan', 'accent' => '#7c3aed', 'highlight' => '#7c3aed', 'background' => '#f5f3ff'], true],
 ];
 
 $sections = '';
@@ -57,7 +57,7 @@ $html = <<<HTML
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Simple Financial Calculators: Demo</title>
+	<title>Sfera Interactive Financial Calculators: Demo</title>
 	<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="assets/calculator.css">
 	<link rel="stylesheet" href="assets/controls.css">
@@ -77,7 +77,7 @@ $html = <<<HTML
 </head>
 <body>
 	<main class="demo">
-		<h1>Simple Financial Calculators</h1>
+		<h1>Sfera Interactive Financial Calculators</h1>
 		<p class="demo__intro">Loan, mortgage, and savings calculators for WordPress, available as a block and a shortcode. This page is generated from the plugin's own PHP templates by <code>bin/build-demo.php</code>.</p>
 		<div class="demo__schemes">
 			<p class="demo__schemes-title" id="demo-schemes">Try a color scheme <span style="font-weight:400;color:#6b7280">(the last two examples set their own colors)</span></p>

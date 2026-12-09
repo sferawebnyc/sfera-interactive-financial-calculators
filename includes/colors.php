@@ -31,50 +31,50 @@ function sfcalc_color_roles(): array {
 			'var'   => '--sfcalc-bg',
 			'attr'  => 'background',
 			'group' => 'panel',
-			'label' => __('Background', 'simple-financial-calculators'),
-			'help'  => __('The calculator panel.', 'simple-financial-calculators'),
+			'label' => __('Background', 'sfera-interactive-financial-calculators'),
+			'help'  => __('The calculator panel.', 'sfera-interactive-financial-calculators'),
 		],
 		'text'        => [
 			'var'   => '--sfcalc-text',
 			'attr'  => 'text',
 			'group' => 'panel',
-			'label' => __('Text', 'simple-financial-calculators'),
-			'help'  => __('Headline, labels, and totals.', 'simple-financial-calculators'),
+			'label' => __('Text', 'sfera-interactive-financial-calculators'),
+			'help'  => __('Headline, labels, and totals.', 'sfera-interactive-financial-calculators'),
 		],
 		'surface'     => [
 			'var'   => '--sfcalc-surface',
 			'attr'  => 'field_background',
 			'group' => 'fields',
-			'label' => __('Field background', 'simple-financial-calculators'),
-			'help'  => __('Input fields and the result card.', 'simple-financial-calculators'),
+			'label' => __('Field background', 'sfera-interactive-financial-calculators'),
+			'help'  => __('Input fields and the result card.', 'sfera-interactive-financial-calculators'),
 		],
 		'surfaceText' => [
 			'var'   => '--sfcalc-surface-text',
 			'attr'  => 'field_text',
 			'group' => 'fields',
-			'label' => __('Field text', 'simple-financial-calculators'),
-			'help'  => __('Text typed into fields and the result card label.', 'simple-financial-calculators'),
+			'label' => __('Field text', 'sfera-interactive-financial-calculators'),
+			'help'  => __('Text typed into fields and the result card label.', 'sfera-interactive-financial-calculators'),
 		],
 		'accent'      => [
 			'var'   => '--sfcalc-accent',
 			'attr'  => 'accent',
 			'group' => 'accents',
-			'label' => __('Result & chart', 'simple-financial-calculators'),
-			'help'  => __('The main result figure and the chart line.', 'simple-financial-calculators'),
+			'label' => __('Result & chart', 'sfera-interactive-financial-calculators'),
+			'help'  => __('The main result figure and the chart line.', 'sfera-interactive-financial-calculators'),
 		],
 		'highlight'   => [
 			'var'   => '--sfcalc-highlight',
 			'attr'  => 'highlight',
 			'group' => 'accents',
-			'label' => __('Highlight', 'simple-financial-calculators'),
-			'help'  => __('Result card outline and keyboard focus ring.', 'simple-financial-calculators'),
+			'label' => __('Highlight', 'sfera-interactive-financial-calculators'),
+			'help'  => __('Result card outline and keyboard focus ring.', 'sfera-interactive-financial-calculators'),
 		],
 		'secondary'   => [
 			'var'   => '--sfcalc-secondary',
 			'attr'  => 'chart_reference',
 			'group' => 'accents',
-			'label' => __('Chart reference line', 'simple-financial-calculators'),
-			'help'  => __('The dashed starting-deposit line in the savings chart.', 'simple-financial-calculators'),
+			'label' => __('Chart reference line', 'sfera-interactive-financial-calculators'),
+			'help'  => __('The dashed starting-deposit line in the savings chart.', 'sfera-interactive-financial-calculators'),
 		],
 	];
 }
@@ -86,9 +86,9 @@ function sfcalc_color_roles(): array {
  */
 function sfcalc_color_groups(): array {
 	return [
-		'panel'   => __('Panel', 'simple-financial-calculators'),
-		'fields'  => __('Fields & result card', 'simple-financial-calculators'),
-		'accents' => __('Accents', 'simple-financial-calculators'),
+		'panel'   => __('Panel', 'sfera-interactive-financial-calculators'),
+		'fields'  => __('Fields & result card', 'sfera-interactive-financial-calculators'),
+		'accents' => __('Accents', 'sfera-interactive-financial-calculators'),
 	];
 }
 
@@ -104,7 +104,7 @@ function sfcalc_color_groups(): array {
 function sfcalc_color_schemes(): array {
 	$schemes = [
 		'forest'   => [
-			'label'  => __('Forest', 'simple-financial-calculators'),
+			'label'  => __('Forest', 'sfera-interactive-financial-calculators'),
 			'colors' => [
 				'background'  => '#f6f4ef',
 				'text'        => '#181d27',
@@ -116,7 +116,7 @@ function sfcalc_color_schemes(): array {
 			],
 		],
 		'ocean'    => [
-			'label'  => __('Ocean', 'simple-financial-calculators'),
+			'label'  => __('Ocean', 'sfera-interactive-financial-calculators'),
 			'colors' => [
 				'background'  => '#eef5fb',
 				'text'        => '#0f2233',
@@ -128,7 +128,7 @@ function sfcalc_color_schemes(): array {
 			],
 		],
 		'slate'    => [
-			'label'  => __('Slate', 'simple-financial-calculators'),
+			'label'  => __('Slate', 'sfera-interactive-financial-calculators'),
 			'colors' => [
 				'background'  => '#f3f4f6',
 				'text'        => '#111827',
@@ -140,7 +140,7 @@ function sfcalc_color_schemes(): array {
 			],
 		],
 		'plum'     => [
-			'label'  => __('Plum', 'simple-financial-calculators'),
+			'label'  => __('Plum', 'sfera-interactive-financial-calculators'),
 			'colors' => [
 				'background'  => '#f7f2f8',
 				'text'        => '#2a1630',
@@ -152,7 +152,7 @@ function sfcalc_color_schemes(): array {
 			],
 		],
 		'sunset'   => [
-			'label'  => __('Sunset', 'simple-financial-calculators'),
+			'label'  => __('Sunset', 'sfera-interactive-financial-calculators'),
 			'colors' => [
 				'background'  => '#fff6ed',
 				'text'        => '#2b1608',
@@ -164,7 +164,7 @@ function sfcalc_color_schemes(): array {
 			],
 		],
 		'midnight' => [
-			'label'  => __('Midnight', 'simple-financial-calculators'),
+			'label'  => __('Midnight', 'sfera-interactive-financial-calculators'),
 			'colors' => [
 				'background'  => '#111827',
 				'text'        => '#f3f4f6',
@@ -320,7 +320,7 @@ add_action('init', 'sfcalc_add_site_color_css', 6);
 function sfcalc_contrast_checks(): array {
 	return [
 		'text'      => [
-			'label' => __('Text on background', 'simple-financial-calculators'),
+			'label' => __('Text on background', 'sfera-interactive-financial-calculators'),
 			'min'   => 4.5,
 			'pairs' => [
 				['text', 'background', 1.0, 'background'],
@@ -328,7 +328,7 @@ function sfcalc_contrast_checks(): array {
 			],
 		],
 		'fieldText' => [
-			'label' => __('Field text on field background', 'simple-financial-calculators'),
+			'label' => __('Field text on field background', 'sfera-interactive-financial-calculators'),
 			'min'   => 4.5,
 			'pairs' => [
 				['surfaceText', 'surface', 1.0, 'surface'],
@@ -337,14 +337,14 @@ function sfcalc_contrast_checks(): array {
 		],
 		'result'    => [
 			// The result figure is large bold text, so 3:1 is the AA minimum.
-			'label' => __('Result on result card', 'simple-financial-calculators'),
+			'label' => __('Result on result card', 'sfera-interactive-financial-calculators'),
 			'min'   => 3.0,
 			'pairs' => [
 				['accent', 'surface', 1.0, 'surface'],
 			],
 		],
 		'outline'   => [
-			'label' => __('Field outlines', 'simple-financial-calculators'),
+			'label' => __('Field outlines', 'sfera-interactive-financial-calculators'),
 			'min'   => 3.0,
 			'pairs' => [
 				['surfaceText', 'surface', 0.55, 'surface'], // --sfcalc-field-border.
@@ -352,14 +352,14 @@ function sfcalc_contrast_checks(): array {
 			],
 		],
 		'highlight' => [
-			'label' => __('Focus ring and result outline', 'simple-financial-calculators'),
+			'label' => __('Focus ring and result outline', 'sfera-interactive-financial-calculators'),
 			'min'   => 3.0,
 			'pairs' => [
 				['highlight', 'background', 1.0, 'background'],
 			],
 		],
 		'chart'     => [
-			'label' => __('Chart lines', 'simple-financial-calculators'),
+			'label' => __('Chart lines', 'sfera-interactive-financial-calculators'),
 			'min'   => 3.0,
 			'pairs' => [
 				['accent', 'background', 1.0, 'background'],

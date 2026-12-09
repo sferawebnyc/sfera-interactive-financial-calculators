@@ -21,9 +21,9 @@ if (! defined('ABSPATH')) {
 function sfcalc_calculator_types(): array {
 	$types = [
 		'loan'     => [
-			'label'               => __('Loan', 'simple-financial-calculators'),
-			'headline_default'    => __('Estimate Your Loan Payment', 'simple-financial-calculators'),
-			'description_default' => __('Use this calculator as an estimate. Final terms depend on credit approval and current rates.', 'simple-financial-calculators'),
+			'label'               => __('Loan', 'sfera-interactive-financial-calculators'),
+			'headline_default'    => __('Estimate Your Loan Payment', 'sfera-interactive-financial-calculators'),
+			'description_default' => __('Use this calculator as an estimate. Final terms depend on credit approval and current rates.', 'sfera-interactive-financial-calculators'),
 			'defaults'            => [
 				'amount' => 25000,
 				'rate'   => 6.5,
@@ -31,9 +31,9 @@ function sfcalc_calculator_types(): array {
 			],
 		],
 		'mortgage' => [
-			'label'               => __('Mortgage', 'simple-financial-calculators'),
-			'headline_default'    => __('Estimate Your Mortgage Payment', 'simple-financial-calculators'),
-			'description_default' => __('Estimate principal and interest for a home loan. Taxes, insurance, and HOA dues are not included.', 'simple-financial-calculators'),
+			'label'               => __('Mortgage', 'sfera-interactive-financial-calculators'),
+			'headline_default'    => __('Estimate Your Mortgage Payment', 'sfera-interactive-financial-calculators'),
+			'description_default' => __('Estimate principal and interest for a home loan. Taxes, insurance, and HOA dues are not included.', 'sfera-interactive-financial-calculators'),
 			'defaults'            => [
 				'home_price'   => 350000,
 				'down_payment' => 70000,
@@ -42,9 +42,9 @@ function sfcalc_calculator_types(): array {
 			],
 		],
 		'savings'  => [
-			'label'               => __('Savings / Certificate', 'simple-financial-calculators'),
-			'headline_default'    => __('Estimate Your Savings Growth', 'simple-financial-calculators'),
-			'description_default' => __('This estimate assumes funds stay on deposit for the full term with no additional deposits or withdrawals.', 'simple-financial-calculators'),
+			'label'               => __('Savings / Certificate', 'sfera-interactive-financial-calculators'),
+			'headline_default'    => __('Estimate Your Savings Growth', 'sfera-interactive-financial-calculators'),
+			'description_default' => __('This estimate assumes funds stay on deposit for the full term with no additional deposits or withdrawals.', 'sfera-interactive-financial-calculators'),
 			'defaults'            => [
 				'deposit' => 10000,
 				'rate'    => 3.0,
@@ -103,9 +103,9 @@ function sfcalc_calculator_defaults(string $type, array $overrides = []): array 
  */
 function sfcalc_compounding_options(): array {
 	return [
-		'monthly' => __('Compounded monthly', 'simple-financial-calculators'),
-		'daily'   => __('Compounded daily', 'simple-financial-calculators'),
-		'simple'  => __('Simple interest (not compounded)', 'simple-financial-calculators'),
+		'monthly' => __('Compounded monthly', 'sfera-interactive-financial-calculators'),
+		'daily'   => __('Compounded daily', 'sfera-interactive-financial-calculators'),
+		'simple'  => __('Simple interest (not compounded)', 'sfera-interactive-financial-calculators'),
 	];
 }
 
@@ -125,10 +125,10 @@ function sfcalc_normalize_compounding(string $compounding): string {
  */
 function sfcalc_rate_label_options(): array {
 	return [
-		'rate'     => __('Annual rate (%)', 'simple-financial-calculators'),
-		'apy'      => __('APY (%)', 'simple-financial-calculators'),
-		'apr'      => __('APR (%)', 'simple-financial-calculators'),
-		'dividend' => __('Annual dividend rate (%)', 'simple-financial-calculators'),
+		'rate'     => __('Annual rate (%)', 'sfera-interactive-financial-calculators'),
+		'apy'      => __('APY (%)', 'sfera-interactive-financial-calculators'),
+		'apr'      => __('APR (%)', 'sfera-interactive-financial-calculators'),
+		'dividend' => __('Annual dividend rate (%)', 'sfera-interactive-financial-calculators'),
 	];
 }
 

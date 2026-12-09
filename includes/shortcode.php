@@ -1,11 +1,11 @@
 <?php
 /**
- * [financial_calculator] shortcode.
+ * [sfcalc_calculator] shortcode.
  *
  * Examples:
- *   [financial_calculator type="loan"]
- *   [financial_calculator type="mortgage" rate="5.75" years="15" scheme="ocean"]
- *   [financial_calculator type="savings" compounding="simple" rate_label="apy" accent="#0b5cad"]
+ *   [sfcalc_calculator type="loan"]
+ *   [sfcalc_calculator type="mortgage" rate="5.75" years="15" scheme="ocean"]
+ *   [sfcalc_calculator type="savings" compounding="simple" rate_label="apy" accent="#0b5cad"]
  *
  * @package SimpleFinancialCalculators
  */
@@ -45,7 +45,7 @@ function sfcalc_shortcode($atts): string {
 		$known[ $config['attr'] ] = '';
 	}
 
-	$args = shortcode_atts($known, $atts, 'financial_calculator');
+	$args = shortcode_atts($known, $atts, 'sfcalc_calculator');
 
 	foreach (sfcalc_color_roles() as $role => $config) {
 		if ('' !== $args[ $config['attr'] ]) {
@@ -68,4 +68,4 @@ function sfcalc_shortcode($atts): string {
 		]
 	);
 }
-add_shortcode('financial_calculator', 'sfcalc_shortcode');
+add_shortcode('sfcalc_calculator', 'sfcalc_shortcode');

@@ -53,8 +53,8 @@ function sfcalc_sanitize_site_colors($value): array {
  */
 function sfcalc_add_settings_page(): void {
 	$hook = add_options_page(
-		__('Financial Calculators', 'simple-financial-calculators'),
-		__('Financial Calculators', 'simple-financial-calculators'),
+		__('Financial Calculators', 'sfera-interactive-financial-calculators'),
+		__('Financial Calculators', 'sfera-interactive-financial-calculators'),
 		'manage_options',
 		'sfcalc',
 		'sfcalc_render_settings_page'
@@ -80,13 +80,13 @@ function sfcalc_add_settings_page(): void {
 				'saved'    => sfcalc_effective_site_colors(),
 				'checks'   => sfcalc_contrast_checks(),
 				'i18n'     => [
-					'allClear'  => __('All clear', 'simple-financial-calculators'),
+					'allClear'  => __('All clear', 'sfera-interactive-financial-calculators'),
 					/* translators: %d: number of color pairs with low contrast. */
-					'toReview'  => __('%d to review', 'simple-financial-calculators'),
+					'toReview'  => __('%d to review', 'sfera-interactive-financial-calculators'),
 					/* translators: %s: minimum contrast ratio, e.g. 4.5. */
-					'needs'     => __('Needs at least %s:1', 'simple-financial-calculators'),
-					'unsaved'   => __('Unsaved changes', 'simple-financial-calculators'),
-					'leave'     => __('You have unsaved color changes.', 'simple-financial-calculators'),
+					'needs'     => __('Needs at least %s:1', 'sfera-interactive-financial-calculators'),
+					'unsaved'   => __('Unsaved changes', 'sfera-interactive-financial-calculators'),
+					'leave'     => __('You have unsaved color changes.', 'sfera-interactive-financial-calculators'),
 				],
 			]
 		);
@@ -103,7 +103,7 @@ add_action('admin_menu', 'sfcalc_add_settings_page');
 function sfcalc_plugin_action_links(array $links): array {
 	array_unshift(
 		$links,
-		'<a href="' . esc_url(admin_url('options-general.php?page=sfcalc')) . '">' . esc_html__('Settings', 'simple-financial-calculators') . '</a>'
+		'<a href="' . esc_url(admin_url('options-general.php?page=sfcalc')) . '">' . esc_html__('Settings', 'sfera-interactive-financial-calculators') . '</a>'
 	);
 
 	return $links;
@@ -120,7 +120,7 @@ add_filter('plugin_action_links_' . plugin_basename(SFCALC_FILE), 'sfcalc_plugin
  */
 function sfcalc_plugin_row_meta(array $links, string $file): array {
 	if (plugin_basename(SFCALC_FILE) === $file) {
-		$links[] = '<a href="https://github.com/sferawebnyc/simple-financial-calculators">' . esc_html__('View on GitHub', 'simple-financial-calculators') . '</a>';
+		$links[] = '<a href="https://github.com/sferawebnyc/sfera-interactive-financial-calculators">' . esc_html__('View on GitHub', 'sfera-interactive-financial-calculators') . '</a>';
 	}
 
 	return $links;
@@ -157,15 +157,15 @@ function sfcalc_render_settings_page(): void {
 	$current  = sfcalc_effective_site_colors();
 	$schemes  = sfcalc_color_schemes();
 	$previews = [
-		'savings'  => __('Savings', 'simple-financial-calculators'),
-		'loan'     => __('Loan', 'simple-financial-calculators'),
-		'mortgage' => __('Mortgage', 'simple-financial-calculators'),
+		'savings'  => __('Savings', 'sfera-interactive-financial-calculators'),
+		'loan'     => __('Loan', 'sfera-interactive-financial-calculators'),
+		'mortgage' => __('Mortgage', 'sfera-interactive-financial-calculators'),
 	];
 	?>
 	<div class="wrap sfcalc-settings">
-		<h1><?php esc_html_e('Financial Calculators', 'simple-financial-calculators'); ?></h1>
+		<h1><?php esc_html_e('Financial Calculators', 'sfera-interactive-financial-calculators'); ?></h1>
 		<p class="sfcalc-settings__intro">
-			<?php esc_html_e('Choose the colors every calculator on your site uses. A block or shortcode can still pick its own scheme or colors.', 'simple-financial-calculators'); ?>
+			<?php esc_html_e('Choose the colors every calculator on your site uses. A block or shortcode can still pick its own scheme or colors.', 'sfera-interactive-financial-calculators'); ?>
 		</p>
 
 		<?php // The preview holds its own <form> elements, so it sits beside the settings form, never inside it. ?>
@@ -174,8 +174,8 @@ function sfcalc_render_settings_page(): void {
 					<?php settings_fields('sfcalc'); ?>
 
 					<section class="sfcalc-card" aria-labelledby="sfcalc-schemes-title">
-						<h2 id="sfcalc-schemes-title" class="sfcalc-card__title"><?php esc_html_e('Start from a scheme', 'simple-financial-calculators'); ?></h2>
-						<p class="sfcalc-card__help"><?php esc_html_e('Apply a ready-made palette, then fine-tune any color below.', 'simple-financial-calculators'); ?></p>
+						<h2 id="sfcalc-schemes-title" class="sfcalc-card__title"><?php esc_html_e('Start from a scheme', 'sfera-interactive-financial-calculators'); ?></h2>
+						<p class="sfcalc-card__help"><?php esc_html_e('Apply a ready-made palette, then fine-tune any color below.', 'sfera-interactive-financial-calculators'); ?></p>
 						<div class="sfcalc-scheme sfcalc-scheme--wide" role="group" aria-labelledby="sfcalc-schemes-title">
 							<?php foreach ($schemes as $slug => $scheme) : ?>
 								<button type="button" class="sfcalc-scheme__option" data-sfcalc-scheme="<?php echo esc_attr($slug); ?>" aria-pressed="false">
@@ -187,7 +187,7 @@ function sfcalc_render_settings_page(): void {
 					</section>
 
 					<section class="sfcalc-card" aria-labelledby="sfcalc-colors-title">
-						<h2 id="sfcalc-colors-title" class="sfcalc-card__title"><?php esc_html_e('Colors', 'simple-financial-calculators'); ?></h2>
+						<h2 id="sfcalc-colors-title" class="sfcalc-card__title"><?php esc_html_e('Colors', 'sfera-interactive-financial-calculators'); ?></h2>
 
 						<?php foreach ($groups as $group => $group_label) : ?>
 							<fieldset class="sfcalc-group">
@@ -216,7 +216,7 @@ function sfcalc_render_settings_page(): void {
 
 						<div class="sfcalc-readability" data-sfcalc-readability aria-live="polite">
 							<p class="sfcalc-readability__title">
-								<?php esc_html_e('Readability', 'simple-financial-calculators'); ?>
+								<?php esc_html_e('Readability', 'sfera-interactive-financial-calculators'); ?>
 								<span class="sfcalc-readability__summary" data-sfcalc-readability-summary></span>
 							</p>
 							<ul data-sfcalc-readability-list>
@@ -225,14 +225,14 @@ function sfcalc_render_settings_page(): void {
 								<?php endforeach; ?>
 							</ul>
 							<p class="sfcalc-readability__hint" data-sfcalc-readability-hint hidden>
-								<?php esc_html_e('Low contrast makes figures hard to read, especially on phones and for people with low vision. Aim for the ratio shown on each line.', 'simple-financial-calculators'); ?>
+								<?php esc_html_e('Low contrast makes figures hard to read, especially on phones and for people with low vision. Aim for the ratio shown on each line.', 'sfera-interactive-financial-calculators'); ?>
 							</p>
 						</div>
 					</section>
 
 					<div class="sfcalc-settings__actions">
-						<?php submit_button(__('Save colors', 'simple-financial-calculators'), 'primary', 'submit', false); ?>
-						<button type="button" class="button" data-sfcalc-reset><?php esc_html_e('Reset to defaults', 'simple-financial-calculators'); ?></button>
+						<?php submit_button(__('Save colors', 'sfera-interactive-financial-calculators'), 'primary', 'submit', false); ?>
+						<button type="button" class="button" data-sfcalc-reset><?php esc_html_e('Reset to defaults', 'sfera-interactive-financial-calculators'); ?></button>
 						<span class="sfcalc-settings__status" data-sfcalc-status aria-live="polite"></span>
 					</div>
 				</form>
@@ -240,8 +240,8 @@ function sfcalc_render_settings_page(): void {
 				<div class="sfcalc-settings__preview">
 					<div class="sfcalc-card sfcalc-card--preview">
 						<div class="sfcalc-preview__bar">
-							<h2 class="sfcalc-card__title"><?php esc_html_e('Preview', 'simple-financial-calculators'); ?></h2>
-							<div class="sfcalc-segmented" role="tablist" aria-label="<?php esc_attr_e('Calculator to preview', 'simple-financial-calculators'); ?>">
+							<h2 class="sfcalc-card__title"><?php esc_html_e('Preview', 'sfera-interactive-financial-calculators'); ?></h2>
+							<div class="sfcalc-segmented" role="tablist" aria-label="<?php esc_attr_e('Calculator to preview', 'sfera-interactive-financial-calculators'); ?>">
 								<?php $first = true; foreach ($previews as $type => $label) : ?>
 									<button type="button" role="tab" id="sfcalc-tab-<?php echo esc_attr($type); ?>" aria-controls="sfcalc-panel-<?php echo esc_attr($type); ?>" aria-selected="<?php echo esc_attr($first ? 'true' : 'false'); ?>" tabindex="<?php echo esc_attr($first ? '0' : '-1'); ?>" data-sfcalc-tab="<?php echo esc_attr($type); ?>"><?php echo esc_html($label); ?></button>
 								<?php $first = false; endforeach; ?>
@@ -254,7 +254,7 @@ function sfcalc_render_settings_page(): void {
 								?>
 							</div>
 						<?php $first = false; endforeach; ?>
-						<p class="sfcalc-preview__note"><?php esc_html_e('Try the inputs: the preview is a working calculator.', 'simple-financial-calculators'); ?></p>
+						<p class="sfcalc-preview__note"><?php esc_html_e('Try the inputs: the preview is a working calculator.', 'sfera-interactive-financial-calculators'); ?></p>
 					</div>
 				</div>
 		</div>

@@ -18,7 +18,7 @@ function sfcalc_register_block(): void {
 	register_block_type(SFCALC_DIR . 'blocks/calculator');
 
 	// Translations for strings in editor.js (loaded from WordPress.org language packs).
-	wp_set_script_translations('sfcalc-calculator-editor-script', 'simple-financial-calculators');
+	wp_set_script_translations('sfcalc-calculator-editor-script', 'sfera-interactive-financial-calculators');
 }
 add_action('init', 'sfcalc_register_block');
 

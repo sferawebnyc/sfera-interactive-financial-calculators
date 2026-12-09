@@ -88,8 +88,8 @@ function sfcalc_render(array $args, string $wrapper_attributes = ''): string {
 					<?php
 					echo esc_html(
 						'savings' === $type
-							? __('Enter values to estimate your savings.', 'simple-financial-calculators')
-							: __('Enter values to estimate a payment.', 'simple-financial-calculators')
+							? __('Enter values to estimate your savings.', 'sfera-interactive-financial-calculators')
+							: __('Enter values to estimate a payment.', 'sfera-interactive-financial-calculators')
 					);
 					?>
 				</p>
@@ -101,19 +101,19 @@ function sfcalc_render(array $args, string $wrapper_attributes = ''): string {
 
 				<?php if ('savings' === $type) : ?>
 					<div class="sfcalc__chart" data-sfcalc-chart hidden>
-						<p class="sfcalc__chart-title"><?php esc_html_e('Growth over time', 'simple-financial-calculators'); ?></p>
+						<p class="sfcalc__chart-title"><?php esc_html_e('Growth over time', 'sfera-interactive-financial-calculators'); ?></p>
 						<figure class="sfcalc__chart-figure">
 							<svg class="sfcalc__chart-svg" data-sfcalc-chart-svg role="img" focusable="false" preserveAspectRatio="xMidYMid meet"></svg>
 							<figcaption class="sfcalc__chart-caption" data-sfcalc-chart-summary></figcaption>
 						</figure>
 						<ul class="sfcalc__legend" aria-hidden="true">
-							<li><span class="sfcalc__swatch sfcalc__swatch--balance"></span><?php esc_html_e('Balance', 'simple-financial-calculators'); ?></li>
-							<li><span class="sfcalc__swatch sfcalc__swatch--deposit"></span><?php esc_html_e('Initial deposit', 'simple-financial-calculators'); ?></li>
+							<li><span class="sfcalc__swatch sfcalc__swatch--balance"></span><?php esc_html_e('Balance', 'sfera-interactive-financial-calculators'); ?></li>
+							<li><span class="sfcalc__swatch sfcalc__swatch--deposit"></span><?php esc_html_e('Initial deposit', 'sfera-interactive-financial-calculators'); ?></li>
 						</ul>
 					</div>
 				<?php endif; ?>
 
-				<p class="sfcalc__disclaimer"><?php esc_html_e('Values shown are estimates only.', 'simple-financial-calculators'); ?></p>
+				<p class="sfcalc__disclaimer"><?php esc_html_e('Values shown are estimates only.', 'sfera-interactive-financial-calculators'); ?></p>
 			</div>
 		</form>
 	</section>
@@ -136,24 +136,24 @@ function sfcalc_fields(string $type, array $args = []): array {
 	switch ($type) {
 		case 'mortgage':
 			return [
-				'home_price'   => $money + ['step' => 1000, 'label' => __('Home price', 'simple-financial-calculators')],
-				'down_payment' => $money + ['step' => 1000, 'label' => __('Down payment', 'simple-financial-calculators')],
-				'rate'         => $rate + ['label' => __('Annual interest rate (%)', 'simple-financial-calculators')],
-				'years'        => $count + ['max' => 40, 'label' => __('Loan term (years)', 'simple-financial-calculators')],
+				'home_price'   => $money + ['step' => 1000, 'label' => __('Home price', 'sfera-interactive-financial-calculators')],
+				'down_payment' => $money + ['step' => 1000, 'label' => __('Down payment', 'sfera-interactive-financial-calculators')],
+				'rate'         => $rate + ['label' => __('Annual interest rate (%)', 'sfera-interactive-financial-calculators')],
+				'years'        => $count + ['max' => 40, 'label' => __('Loan term (years)', 'sfera-interactive-financial-calculators')],
 			];
 
 		case 'savings':
 			return [
-				'deposit' => $money + ['step' => 100, 'label' => __('Initial deposit', 'simple-financial-calculators')],
+				'deposit' => $money + ['step' => 100, 'label' => __('Initial deposit', 'sfera-interactive-financial-calculators')],
 				'rate'    => $rate + ['label' => sfcalc_rate_label((string) ($args['rate_label'] ?? ''))],
-				'months'  => $count + ['label' => __('Term (months)', 'simple-financial-calculators')],
+				'months'  => $count + ['label' => __('Term (months)', 'sfera-interactive-financial-calculators')],
 			];
 
 		default:
 			return [
-				'amount' => $money + ['step' => 100, 'label' => __('Loan amount', 'simple-financial-calculators')],
-				'rate'   => $rate + ['label' => __('Annual interest rate (%)', 'simple-financial-calculators')],
-				'months' => $count + ['label' => __('Term (months)', 'simple-financial-calculators')],
+				'amount' => $money + ['step' => 100, 'label' => __('Loan amount', 'sfera-interactive-financial-calculators')],
+				'rate'   => $rate + ['label' => __('Annual interest rate (%)', 'sfera-interactive-financial-calculators')],
+				'months' => $count + ['label' => __('Term (months)', 'sfera-interactive-financial-calculators')],
 			];
 	}
 }

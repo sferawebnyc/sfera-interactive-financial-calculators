@@ -14,7 +14,7 @@
 		"interest",
 		"payment"
 	],
-	"textdomain": "simple-financial-calculators",
+	"textdomain": "sfera-interactive-financial-calculators",
 	"attributes": {
 		"type": {
 			"type": "string",

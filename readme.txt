@@ -1,8 +1,8 @@
-=== Simple Financial Calculators ===
+=== Sfera Interactive Financial Calculators ===
 Contributors: stanfelix
 Tags: calculator, loan calculator, mortgage calculator, savings calculator, finance
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -12,7 +12,7 @@ Accessible loan, mortgage, and savings calculators as a block and a shortcode, w
 
 == Description ==
 
-Add a live loan, mortgage, or savings / certificate calculator to any page with the **Financial Calculator** block or the `[financial_calculator]` shortcode. Results update as visitors type.
+Add a live loan, mortgage, or savings / certificate calculator to any page with the **Financial Calculator** block or the `[sfcalc_calculator]` shortcode. Results update as visitors type.
 
 = Calculators =
 
@@ -38,9 +38,9 @@ Add a live loan, mortgage, or savings / certificate calculator to any page with 
 
 = Shortcode =
 
-`[financial_calculator type="loan"]`
-`[financial_calculator type="mortgage" rate="5.75" years="15" scheme="ocean"]`
-`[financial_calculator type="savings" compounding="simple" rate_label="apy" deposit="5000" months="18"]`
+`[sfcalc_calculator type="loan"]`
+`[sfcalc_calculator type="mortgage" rate="5.75" years="15" scheme="ocean"]`
+`[sfcalc_calculator type="savings" compounding="simple" rate_label="apy" deposit="5000" months="18"]`
 
 Attributes:
 
@@ -60,13 +60,13 @@ Attributes:
 * `sfcalc_color_schemes` filter: add your own color schemes
 * CSS custom properties such as `--sfcalc-accent` for theme-level styling
 
-Development happens on [GitHub](https://github.com/sferawebnyc/simple-financial-calculators).
+Development happens on [GitHub](https://github.com/sferawebnyc/sfera-interactive-financial-calculators).
 
 == Installation ==
 
-1. In your dashboard, go to **Plugins → Add New**, search for "Simple Financial Calculators", then install and activate it. Or upload the plugin folder to `/wp-content/plugins/` and activate it on the **Plugins** screen.
+1. In your dashboard, go to **Plugins → Add New**, search for "Sfera Interactive Financial Calculators", then install and activate it. Or upload the plugin folder to `/wp-content/plugins/` and activate it on the **Plugins** screen.
 2. Optional: choose site-wide colors under **Settings → Financial Calculators**.
-3. Add the **Financial Calculator** block to a page, or use the `[financial_calculator]` shortcode.
+3. Add the **Financial Calculator** block to a page, or use the `[sfcalc_calculator]` shortcode.
 
 == Frequently Asked Questions ==
 

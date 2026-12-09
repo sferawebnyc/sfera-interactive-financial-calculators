@@ -1,4 +1,4 @@
-# Simple Financial Calculators
+# Sfera Interactive Financial Calculators
 
 Accessible **loan**, **mortgage**, and **savings / certificate** calculators for WordPress, available as a block and a shortcode.
 
@@ -11,12 +11,12 @@ Accessible **loan**, **mortgage**, and **savings / certificate** calculators for
 - Assets load only on pages that show a calculator
 - Ready for translation
 
-**[Live demo →](https://sferawebnyc.github.io/simple-financial-calculators/)**
+**[Live demo →](https://sferawebnyc.github.io/sfera-interactive-financial-calculators/)**
 
 ## Installation
 
-1. Download or clone this repository into `wp-content/plugins/simple-financial-calculators`.
-2. Activate **Simple Financial Calculators** in **Plugins**.
+1. Download or clone this repository into `wp-content/plugins/sfera-interactive-financial-calculators`.
+2. Activate **Sfera Interactive Financial Calculators** in **Plugins**.
 
 Requires WordPress 6.3+ and PHP 7.4+.
 
@@ -41,9 +41,9 @@ The block also supports wide alignment, anchors, and spacing.
 ### Shortcode
 
 ```text
-[financial_calculator type="loan"]
-[financial_calculator type="mortgage" rate="5.75" years="15"]
-[financial_calculator type="savings" compounding="simple" rate_label="apy" deposit="5000" months="18"]
+[sfcalc_calculator type="loan"]
+[sfcalc_calculator type="mortgage" rate="5.75" years="15"]
+[sfcalc_calculator type="savings" compounding="simple" rate_label="apy" deposit="5000" months="18"]
 ```
 
 | Attribute | Default | Notes |
@@ -60,8 +60,8 @@ The block also supports wide alignment, anchors, and spacing.
 | `background`, `text`, `field_background`, `field_text`, `accent`, `highlight`, `chart_reference` | scheme / site colors | Any hex, `rgb()`, `hsl()`, or color name |
 
 ```text
-[financial_calculator type="loan" scheme="midnight"]
-[financial_calculator type="savings" accent="#7c3aed" highlight="#7c3aed" background="#f5f3ff"]
+[sfcalc_calculator type="loan" scheme="midnight"]
+[sfcalc_calculator type="savings" accent="#7c3aed" highlight="#7c3aed" background="#f5f3ff"]
 ```
 
 You can also set the starting value of any input:
@@ -164,12 +164,12 @@ Mortgage results are principal and interest only (no taxes, insurance, or PMI). 
 ## Development
 
 ```text
-simple-financial-calculators.php   Plugin header, asset registration, JS strings
+sfera-interactive-financial-calculators.php   Plugin header, asset registration, JS strings
 includes/calculators.php           Types, defaults, option lists
 includes/colors.php                Color roles, schemes, sanitizing, CSS output
 includes/settings.php              Settings → Financial Calculators
 includes/render.php                Shared markup (block + shortcode)
-includes/shortcode.php             [financial_calculator]
+includes/shortcode.php             [sfcalc_calculator]
 includes/block.php                 Block registration, editor data
 blocks/calculator/                 block.json, server render, editor UI (no build)
 assets/calculator.js               Math (pure functions) + DOM behaviour
@@ -207,11 +207,11 @@ Build the release zip (leaves out everything in `.distignore`):
 bin/build-zip.sh
 ```
 
-**First release:** upload `dist/simple-financial-calculators.zip` at [wordpress.org/plugins/developers/add](https://wordpress.org/plugins/developers/add/) and wait for the review team's approval.
+**First release:** upload `dist/sfera-interactive-financial-calculators.zip` at [wordpress.org/plugins/developers/add](https://wordpress.org/plugins/developers/add/) and wait for the review team's approval.
 
 **After approval:** add `SVN_USERNAME` and `SVN_PASSWORD` as GitHub Actions secrets. Then each release is:
 
-1. Bump the version in `simple-financial-calculators.php` (header and `SFCALC_VERSION`) and in `readme.txt` (`Stable tag` and changelog).
+1. Bump the version in `sfera-interactive-financial-calculators.php` (header and `SFCALC_VERSION`) and in `readme.txt` (`Stable tag` and changelog).
 2. Commit, then tag and push the tag: `git tag 1.0.1 && git push origin 1.0.1`.
 
 The workflow checks that the tag matches both versions, then publishes to SVN, including the images in `.wordpress-org/`.

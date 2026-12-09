@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds dist/simple-financial-calculators.zip: the plugin as WordPress.org
+# Builds dist/sfera-interactive-financial-calculators.zip: the plugin as WordPress.org
 # receives it, without the files listed in .distignore.
 #
 # Usage: bin/build-zip.sh
@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-SLUG="simple-financial-calculators"
+SLUG="sfera-interactive-financial-calculators"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/dist/build"
 

@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       Simple Financial Calculators
- * Plugin URI:        https://sferawebnyc.github.io/simple-financial-calculators/
+ * Plugin Name:       Sfera Interactive Financial Calculators
+ * Plugin URI:        https://sferawebnyc.github.io/sfera-interactive-financial-calculators/
  * Description:       Accessible loan, mortgage, and savings calculators as a block and a shortcode, with color schemes and a live preview.
  * Version:           1.0.0
  * Requires at least: 6.3
@@ -10,7 +10,7 @@
  * Author URI:        https://sferainteractive.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       simple-financial-calculators
+ * Text Domain:       sfera-interactive-financial-calculators
  *
  * @package SimpleFinancialCalculators
  */
@@ -77,25 +77,25 @@ add_action('init', 'sfcalc_register_assets', 5);
  */
 function sfcalc_script_strings(): array {
 	return [
-		'monthlyPayment'   => __('Estimated monthly payment', 'simple-financial-calculators'),
-		'monthlyPaymentPI' => __('Estimated monthly payment (P&I)', 'simple-financial-calculators'),
-		'loanAmount'       => __('Loan amount', 'simple-financial-calculators'),
-		'totalInterest'    => __('Total interest', 'simple-financial-calculators'),
-		'totalPaid'        => __('Total amount paid', 'simple-financial-calculators'),
-		'maturityValue'    => __('Estimated value at maturity', 'simple-financial-calculators'),
-		'interestEarned'   => __('Interest earned', 'simple-financial-calculators'),
-		'initialDeposit'   => __('Initial deposit', 'simple-financial-calculators'),
-		'start'            => __('Start', 'simple-financial-calculators'),
+		'monthlyPayment'   => __('Estimated monthly payment', 'sfera-interactive-financial-calculators'),
+		'monthlyPaymentPI' => __('Estimated monthly payment (P&I)', 'sfera-interactive-financial-calculators'),
+		'loanAmount'       => __('Loan amount', 'sfera-interactive-financial-calculators'),
+		'totalInterest'    => __('Total interest', 'sfera-interactive-financial-calculators'),
+		'totalPaid'        => __('Total amount paid', 'sfera-interactive-financial-calculators'),
+		'maturityValue'    => __('Estimated value at maturity', 'sfera-interactive-financial-calculators'),
+		'interestEarned'   => __('Interest earned', 'sfera-interactive-financial-calculators'),
+		'initialDeposit'   => __('Initial deposit', 'sfera-interactive-financial-calculators'),
+		'start'            => __('Start', 'sfera-interactive-financial-calculators'),
 		/* translators: %d: number of years. */
-		'yearsShort'       => __('%d yr', 'simple-financial-calculators'),
+		'yearsShort'       => __('%d yr', 'sfera-interactive-financial-calculators'),
 		/* translators: %d: number of months. */
-		'monthsShort'      => __('%d mo', 'simple-financial-calculators'),
+		'monthsShort'      => __('%d mo', 'sfera-interactive-financial-calculators'),
 		/* translators: 1: starting balance, 2: ending balance, 3: number of months, 4: annual rate, 5: compounding description. */
-		'chartSummary'     => __('Balance grows from %1$s to %2$s over %3$s months at %4$s%% (%5$s).', 'simple-financial-calculators'),
+		'chartSummary'     => __('Balance grows from %1$s to %2$s over %3$s months at %4$s%% (%5$s).', 'sfera-interactive-financial-calculators'),
 		/* translators: 1: starting balance, 2: ending balance, 3: number of months. */
-		'chartLabel'       => __('Savings growth chart from %1$s to %2$s over %3$s months.', 'simple-financial-calculators'),
-		'simpleInterest'   => __('simple interest', 'simple-financial-calculators'),
-		'monthlyCompound'  => __('compounded monthly', 'simple-financial-calculators'),
-		'dailyCompound'    => __('compounded daily', 'simple-financial-calculators'),
+		'chartLabel'       => __('Savings growth chart from %1$s to %2$s over %3$s months.', 'sfera-interactive-financial-calculators'),
+		'simpleInterest'   => __('simple interest', 'sfera-interactive-financial-calculators'),
+		'monthlyCompound'  => __('compounded monthly', 'sfera-interactive-financial-calculators'),
+		'dailyCompound'    => __('compounded daily', 'sfera-interactive-financial-calculators'),
 	];
 }

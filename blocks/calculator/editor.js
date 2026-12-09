@@ -146,13 +146,13 @@
 	}
 
 	function SchemePicker(props) {
-		var options = [{ slug: '', label: __('Site colors', 'simple-financial-calculators'), colors: SITE }].concat(
+		var options = [{ slug: '', label: __('Site colors', 'sfera-interactive-financial-calculators'), colors: SITE }].concat(
 			Object.keys(SCHEMES).map(function (slug) {
 				return { slug: slug, label: SCHEMES[slug].label, colors: SCHEMES[slug].colors };
 			})
 		);
 
-		return el('div', { className: 'sfcalc-scheme', role: 'group', 'aria-label': __('Color scheme', 'simple-financial-calculators') },
+		return el('div', { className: 'sfcalc-scheme', role: 'group', 'aria-label': __('Color scheme', 'sfera-interactive-financial-calculators') },
 			options.map(function (option) {
 				var selected = props.value === option.slug;
 				return el('button', {
@@ -194,7 +194,7 @@
 						el('span', { className: 'sfcalc-color__label' }, config.label),
 						el('span', { className: 'sfcalc-color__help' }, config.help)
 					),
-					isCustom && el('span', { className: 'sfcalc-color__badge' }, __('Custom', 'simple-financial-calculators'))
+					isCustom && el('span', { className: 'sfcalc-color__badge' }, __('Custom', 'sfera-interactive-financial-calculators'))
 				);
 			},
 			renderContent: function () {
@@ -237,10 +237,10 @@
 
 		return el('div', { className: 'sfcalc-readability' },
 			el('p', { className: 'sfcalc-readability__title' },
-				__('Readability', 'simple-financial-calculators'),
+				__('Readability', 'sfera-interactive-financial-calculators'),
 				el('span', { className: 'sfcalc-readability__summary ' + (failing ? 'is-warn' : 'is-ok') },
 					/* translators: %d: number of color pairs with low contrast. */
-					failing ? sprintf(__('%d to review', 'simple-financial-calculators'), failing) : __('All clear', 'simple-financial-calculators')
+					failing ? sprintf(__('%d to review', 'sfera-interactive-financial-calculators'), failing) : __('All clear', 'sfera-interactive-financial-calculators')
 				)
 			),
 			el('ul', null, checks.map(function (check) {
@@ -250,12 +250,12 @@
 					el('span', {
 						className: 'sfcalc-readability__ratio',
 						/* translators: %s: minimum contrast ratio, e.g. 4.5. */
-						title: sprintf(__('Needs at least %s:1', 'simple-financial-calculators'), check.min),
+						title: sprintf(__('Needs at least %s:1', 'sfera-interactive-financial-calculators'), check.min),
 					}, check.ratio.toFixed(1) + ':1 ' + (pass ? '✓' : '!'))
 				);
 			})),
 			failing > 0 && el('p', { className: 'sfcalc-readability__hint' },
-				__('Low contrast makes figures hard to read, especially on phones and for people with low vision.', 'simple-financial-calculators')
+				__('Low contrast makes figures hard to read, especially on phones and for people with low vision.', 'sfera-interactive-financial-calculators')
 			)
 		);
 	}
@@ -274,8 +274,8 @@
 		var hasChanges = !!attributes.scheme || Object.keys(overrides).length > 0;
 		var resetLabel = attributes.scheme
 			/* translators: %s: color scheme name. */
-			? sprintf(__('Reset to %s', 'simple-financial-calculators'), SCHEMES[attributes.scheme] ? SCHEMES[attributes.scheme].label : '')
-			: __('Reset to site color', 'simple-financial-calculators');
+			? sprintf(__('Reset to %s', 'sfera-interactive-financial-calculators'), SCHEMES[attributes.scheme] ? SCHEMES[attributes.scheme].label : '')
+			: __('Reset to site color', 'sfera-interactive-financial-calculators');
 
 		var schemePalette = Object.keys(ROLES).map(function (role) {
 			return { name: ROLES[role].label, color: base[role], slug: 'sfcalc-' + role };
@@ -283,9 +283,9 @@
 			return item.color && list.findIndex(function (other) { return other.color === item.color; }) === index;
 		});
 
-		var palette = [{ name: attributes.scheme ? __('Scheme', 'simple-financial-calculators') : __('Site colors', 'simple-financial-calculators'), colors: schemePalette }];
+		var palette = [{ name: attributes.scheme ? __('Scheme', 'sfera-interactive-financial-calculators') : __('Site colors', 'sfera-interactive-financial-calculators'), colors: schemePalette }];
 		if (themePalette.length) {
-			palette.push({ name: __('Theme', 'simple-financial-calculators'), colors: themePalette });
+			palette.push({ name: __('Theme', 'sfera-interactive-financial-calculators'), colors: themePalette });
 		}
 
 		function setColor(role, value) {
@@ -317,16 +317,16 @@
 		});
 
 		return el(Fragment, null,
-			el(c.PanelBody, { title: __('Color scheme', 'simple-financial-calculators'), className: 'sfcalc-panel' },
+			el(c.PanelBody, { title: __('Color scheme', 'sfera-interactive-financial-calculators'), className: 'sfcalc-panel' },
 				el(SchemePicker, {
 					value: attributes.scheme || '',
 					onChange: function (slug) { setAttributes({ scheme: slug, colors: {} }); },
 				}),
 				el('p', { className: 'sfcalc-panel__note' },
-					__('Picking a scheme replaces any custom colors on this block.', 'simple-financial-calculators')
+					__('Picking a scheme replaces any custom colors on this block.', 'sfera-interactive-financial-calculators')
 				)
 			),
-			el(c.PanelBody, { title: __('Colors', 'simple-financial-calculators'), className: 'sfcalc-panel' },
+			el(c.PanelBody, { title: __('Colors', 'sfera-interactive-financial-calculators'), className: 'sfcalc-panel' },
 				groups,
 				el(Readability, { colors: colors }),
 				el('div', { className: 'sfcalc-panel__actions' },
@@ -335,8 +335,8 @@
 						size: 'compact',
 						disabled: !hasChanges,
 						onClick: function () { setAttributes({ scheme: '', colors: {} }); },
-					}, __('Use site colors', 'simple-financial-calculators')),
-					data.settingsUrl && el(c.ExternalLink, { href: data.settingsUrl }, __('Edit site colors', 'simple-financial-calculators'))
+					}, __('Use site colors', 'sfera-interactive-financial-calculators')),
+					data.settingsUrl && el(c.ExternalLink, { href: data.settingsUrl }, __('Edit site colors', 'sfera-interactive-financial-calculators'))
 				)
 			)
 		);
@@ -389,30 +389,30 @@
 				Object.assign({}, schemeColors(attributes.scheme), attributes.colors || {})
 			);
 
-			var settings = el(c.PanelBody, { title: __('Calculator', 'simple-financial-calculators') },
+			var settings = el(c.PanelBody, { title: __('Calculator', 'sfera-interactive-financial-calculators') },
 				el(c.SelectControl, {
-					label: __('Calculator type', 'simple-financial-calculators'),
+					label: __('Calculator type', 'sfera-interactive-financial-calculators'),
 					value: attributes.type,
 					options: data.types,
 					onChange: function (value) { setAttributes({ type: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				isSavings && el(c.SelectControl, {
-					label: __('Interest', 'simple-financial-calculators'),
+					label: __('Interest', 'sfera-interactive-financial-calculators'),
 					value: attributes.compounding,
 					options: data.compounding,
 					onChange: function (value) { setAttributes({ compounding: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				isSavings && el(c.SelectControl, {
-					label: __('Rate field label', 'simple-financial-calculators'),
+					label: __('Rate field label', 'sfera-interactive-financial-calculators'),
 					value: attributes.rateLabel,
 					options: data.rateLabels,
 					onChange: function (value) { setAttributes({ rateLabel: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				el(c.TextControl, {
-					label: __('Currency (ISO code)', 'simple-financial-calculators'),
+					label: __('Currency (ISO code)', 'sfera-interactive-financial-calculators'),
 					value: attributes.currency,
 					maxLength: 3,
 					onChange: function (value) { setAttributes({ currency: value.toUpperCase() }); },
@@ -420,16 +420,16 @@
 				})
 			);
 
-			var copy = el(c.PanelBody, { title: __('Text', 'simple-financial-calculators'), initialOpen: false },
+			var copy = el(c.PanelBody, { title: __('Text', 'sfera-interactive-financial-calculators'), initialOpen: false },
 				el(c.TextControl, {
-					label: __('Headline', 'simple-financial-calculators'),
-					help: __('Leave empty to use the default for this calculator type.', 'simple-financial-calculators'),
+					label: __('Headline', 'sfera-interactive-financial-calculators'),
+					help: __('Leave empty to use the default for this calculator type.', 'sfera-interactive-financial-calculators'),
 					value: attributes.headline,
 					onChange: function (value) { setAttributes({ headline: value }); },
 					__nextHasNoMarginBottom: true,
 				}),
 				el(c.SelectControl, {
-					label: __('Heading level', 'simple-financial-calculators'),
+					label: __('Heading level', 'sfera-interactive-financial-calculators'),
 					value: String(attributes.headingLevel),
 					options: [
 						{ value: '2', label: 'H2' },
@@ -440,8 +440,8 @@
 					__nextHasNoMarginBottom: true,
 				}),
 				el(c.TextareaControl, {
-					label: __('Description', 'simple-financial-calculators'),
-					help: __('Leave empty to use the default for this calculator type.', 'simple-financial-calculators'),
+					label: __('Description', 'sfera-interactive-financial-calculators'),
+					help: __('Leave empty to use the default for this calculator type.', 'sfera-interactive-financial-calculators'),
 					value: attributes.description,
 					onChange: function (value) { setAttributes({ description: value }); },
 					__nextHasNoMarginBottom: true,

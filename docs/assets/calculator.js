@@ -1,5 +1,5 @@
 /**
- * Simple Financial Calculators: front-end behaviour.
+ * Sfera Interactive Financial Calculators: front-end behaviour.
  *
  * The math lives in pure functions (exported for Node tests); the DOM code
  * finds every [data-sfcalc] form and recalculates on input.
